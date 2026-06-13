@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jianan Engineering Projects — 100+ completed industrial, civil, MEP and EPC projects across India, Indonesia, Saudi Arabia, Egypt and more.">
+  <meta property="og:title" content="Projects — Jianan Engineering Pvt. Ltd.">
+  <meta property="og:description" content="Explore our portfolio of 100+ completed projects spanning pharma, manufacturing, infrastructure, and MEP across 50+ countries.">
+  <meta property="og:type" content="website">
+  <title>Projects — Jianan Engineering Pvt. Ltd.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#1E88E5', dark: '#1565C0', light: '#EFF6FF' },
+            secondary: { DEFAULT: '#28B463', dark: '#1E8449', light: '#ECFDF5' },
+            dark:   '#0F172A',
+            darker: '#060D1A',
+            light:  '#F8FAFC',
+            steel:  '#64748B',
+            border: 'rgba(15,23,42,0.08)',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── Page banner ── */
+   .page-banner {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 1024px) {
+  .page-banner {
+    padding-top: 110px;
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-banner {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+}
+    .page-banner-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.68) 55%, rgba(30,136,229,0.22) 100%),
+        url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=80') center/cover no-repeat;
+    }
+    .page-banner-diagonal {
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 100px;
+      background: #F8FAFC;
+      clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ── Filter tabs ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      border: 1.5px solid rgba(15,23,42,0.12);
+      background: #fff;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .filter-btn:hover {
+      border-color: #1E88E5;
+      color: #1E88E5;
+      background: #EFF6FF;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #1E88E5, #1565C0);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(30,136,229,0.35);
+    }
+
+    /* ── Project card ── */
+    .proj-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(15,23,42,0.07);
+      box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .proj-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 56px rgba(15,23,42,0.13);
+    }
+    .proj-card.hidden-card { display: none; }
+
+    .proj-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 230px;
+    }
+    .proj-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      display: block;
+    }
+    .proj-card:hover .proj-img-wrap img { transform: scale(1.07); }
+
+    .proj-status-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .badge-completed {
+      background: rgba(40,180,99,0.9);
+      color: #fff;
+    }
+    .badge-running {
+      background: rgba(30,136,229,0.9);
+      color: #fff;
+    }
+
+    .proj-cat-badge {
+      position: absolute;
+      bottom: 1rem; left: 1rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(15,23,42,0.7);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
+    .proj-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+    .proj-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .proj-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: #94A3B8;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .proj-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0F172A;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+
+    .proj-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: #64748B;
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .proj-tag {
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid rgba(15,23,42,0.06);
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #1E88E5;
+      text-decoration: none;
+      margin-top: auto;
+      transition: gap 0.25s;
+    }
+    .proj-link:hover { gap: 0.75rem; }
+
+    /* ── Featured project (large card) ── */
+    .proj-card-featured {
+      grid-column: span 2;
+      flex-direction: row;
+      min-height: 360px;
+    }
+    .proj-card-featured .proj-img-wrap {
+      width: 55%;
+      height: auto;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .proj-card-featured {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+      .proj-card-featured .proj-img-wrap {
+        width: 100%;
+        height: 230px;
+      }
+    }
+
+    /* ── Running project card variant ── */
+    .proj-card-running {
+      border-left: 3px solid #1E88E5;
+    }
+
+    /* ── Progress bar ── */
+    .progress-bar-track {
+      height: 6px;
+      background: rgba(15,23,42,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #1E88E5, #28B463);
+      transition: width 1.5s ease;
+    }
+
+    /* ── Country flag badges ── */
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      background: #F8FAFC;
+      border: 1px solid rgba(15,23,42,0.08);
+      color: #475569;
+    }
+
+    /* ── Global reach strip ── */
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .country-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .country-item:hover {
+      border-color: rgba(30,136,229,0.3);
+      background: rgba(30,136,229,0.06);
+    }
+
+    /* ── Lightbox modal ── */
+    #proj-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(15,23,42,0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #proj-modal.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.93) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    #proj-modal.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+    .modal-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-body { padding: 2.5rem; }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem; right: 1.25rem;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.1rem;
+      transition: background 0.25s;
+      z-index: 10;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* Scope table in modal */
+    .scope-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .scope-table td {
+      padding: 0.65rem 0.75rem;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      border-bottom: 1px solid rgba(15,23,42,0.06);
+      vertical-align: top;
+    }
+    .scope-table td:first-child {
+      font-weight: 600;
+      color: #0F172A;
+      width: 36%;
+      white-space: nowrap;
+    }
+    .scope-table td:last-child { color: #64748B; }
+
+    /* ── Stats row ── */
+    .proj-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: linear-gradient(135deg, #0F172A, #1a2744);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .proj-stats-row { grid-template-columns: repeat(2,1fr); }
+    }
+    .proj-stat-cell {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .proj-stat-cell:last-child { border-right: none; }
+
+    /* Clean fix for Running Projects section */
+.running-projects-grid {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.running-projects-grid .proj-card {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+section[aria-label="Running Projects"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+}
+  </style>
+</head>
+
+<body class="bg-light text-dark overflow-x-hidden">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="page-loader" role="status" aria-label="Loading">
+    <div class="loader-logo">JI<span>ANAN</span></div>
+    <div class="loader-bar-track"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+    <div id="navbar"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE BANNER
+  ══════════════════════════════════════════════════════ -->
+  <section class="page-banner" aria-label="Projects banner">
+    <div class="page-banner-bg"></div>
+    <div class="container relative z-10">
+      <div class="flex items-center gap-2 mb-5" style="font-size:0.8rem;color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;">
+        <a href="index.html" style="color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color:#fff;">Projects</span>
+      </div>
+      <div class="section-label banner-label" style="color:rgba(255,255,255,0.6);">Our Portfolio</div>
+      <h1 class="banner-heading font-heading font-black text-white mt-2" style="font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.15;max-width:700px;">
+        100+ Projects Delivered <span style="color:#1E88E5;">Across 50+ Countries</span>
+      </h1>
+      <p class="banner-sub text-white/65 font-body mt-4 max-w-2xl leading-relaxed">
+        From a fertilizer plant in Odisha to mobile manufacturing in Uttar Pradesh, fiber & cable production in Pune to industrial facilities across Saudi Arabia, Indonesia, Egypt and beyond — every project is a testament to our engineering excellence.
+      </p>
+
+      <!-- Live stats bar -->
+      <div class="flex flex-wrap gap-6 mt-10">
+        <div style="border-left:2px solid #1E88E5;padding-left:1rem;">
+          <div class="font-heading font-black text-white" style="font-size:1.8rem;line-height:1;">100+</div>
+          <div class="text-white/55 text-xs font-body mt-0.5">Projects Completed</div>
+        </div>
+        <div style="border-left:2px solid #28B463;padding-left:1rem;">
+          <div class="font-heading font-black text-white" style="font-size:1.8rem;line-height:1;">50+</div>
+          <div class="text-white/55 text-xs font-body mt-0.5">Countries</div>
+        </div>
+        <div style="border-left:2px solid #1E88E5;padding-left:1rem;">
+          <div class="font-heading font-black text-white" style="font-size:1.8rem;line-height:1;">8+</div>
+          <div class="text-white/55 text-xs font-body mt-0.5">Sectors Served</div>
+        </div>
+        <div style="border-left:2px solid #28B463;padding-left:1rem;">
+          <div class="font-heading font-black text-white" style="font-size:1.8rem;line-height:1;">94%</div>
+          <div class="text-white/55 text-xs font-body mt-0.5">On-Time Delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="page-banner-diagonal" aria-hidden="true"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       COMPLETED PROJECTS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-24 bg-light" aria-label="Completed Projects">
+    <div class="container">
+
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="section-label">Portfolio</div>
+          <h2 class="font-heading font-bold text-dark" style="font-size:clamp(1.8rem,3vw,2.5rem);">
+            Completed <span style="color:#1E88E5;">Projects</span>
+          </h2>
+        </div>
+        <!-- Filter bar -->
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="industrial">Industrial</button>
+          <button class="filter-btn" data-filter="manufacturing">Manufacturing</button>
+          <button class="filter-btn" data-filter="mep">MEP</button>
+          <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+          <button class="filter-btn" data-filter="international">International</button>
+        </div>
+      </div>
+
+      <!-- Projects grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="completed-grid">
+
+        <!-- ① Fertilizer Plant — Odisha (FEATURED) -->
+        <div class="proj-card proj-card-featured" data-cat="industrial"
+          data-title="Fertilizer Manufacturing Plant — EPC"
+          data-client="Confidential (Major PSU)"
+          data-location="Odisha, India"
+          data-scope="Civil Works, Structural Steel, MEP Services, Electrical Systems, Fire Fighting"
+          data-area="1,20,000 sq.ft."
+          data-year="2022"
+          data-desc="Complete EPC delivery of a large-scale fertilizer manufacturing facility in Odisha. Scope included civil foundation works, structural steel erection, complete MEP — HVAC, electrical HT/LT systems, fire fighting networks, and plant utilities. Project executed on a fast-track schedule in coordination with the client's process team."
+          data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80" alt="Fertilizer Plant Odisha" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Industrial · EPC</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Odisha, India
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2022
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Fertilizer Manufacturing Plant — Turnkey EPC</div>
+            <div class="proj-desc">Complete EPC delivery of a large-scale fertilizer plant in Odisha covering civil works, structural steel, full MEP, electrical HT/LT, fire fighting networks, and plant utilities. Fast-track execution coordinated directly with the client's process engineering team.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">Turnkey EPC</span>
+              <span class="proj-tag">Civil Works</span>
+              <span class="proj-tag">MEP</span>
+              <span class="proj-tag">Electrical</span>
+              <span class="proj-tag">Fire Fighting</span>
+              <span class="proj-tag">1,20,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ② Mobile Phone Manufacturing — UP -->
+        <div class="proj-card" data-cat="manufacturing"
+          data-title="Mobile Phone Manufacturing Facility — MEP & Civil"
+          data-client="Confidential (Major Electronics OEM)"
+          data-location="Uttar Pradesh, India"
+          data-scope="Civil Construction, MEP Services, HVAC Clean Environment, Electrical Systems, ESD Flooring"
+          data-area="80,000 sq.ft."
+          data-year="2021"
+          data-desc="Design and construction of a state-of-the-art mobile phone manufacturing facility in Uttar Pradesh. The project demanded ESD-safe flooring, controlled environment HVAC, precision electrical systems, and clean-room MEP works for assembly lines. Delivered under a tight schedule to meet the client's production launch deadline."
+          data-img="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Mobile Phone Manufacturing Uttar Pradesh" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Manufacturing</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Uttar Pradesh, India
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2021
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Mobile Phone Manufacturing Facility — MEP &amp; Civil</div>
+            <div class="proj-desc">State-of-the-art electronics manufacturing plant featuring ESD-safe flooring, controlled environment HVAC, precision electrical systems, and clean-zone MEP for high-precision assembly lines.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">Manufacturing</span>
+              <span class="proj-tag">Clean Environment</span>
+              <span class="proj-tag">HVAC</span>
+              <span class="proj-tag">ESD Flooring</span>
+              <span class="proj-tag">80,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ③ Fiber & Cable Plant — Pune -->
+        <div class="proj-card" data-cat="industrial"
+          data-title="Fiber & Cable Production Plant — Civil & MEP"
+          data-client="Confidential (Telecom Sector)"
+          data-location="Pune, Maharashtra, India"
+          data-scope="Civil Construction, Structural PEB, MEP Services, HVAC, Electrical, Fire Safety"
+          data-area="95,000 sq.ft."
+          data-year="2023"
+          data-desc="End-to-end civil and MEP works for a fiber optic cable production plant in Pune. The facility includes temperature-controlled production halls, precision HVAC for cable drawing lines, full electrical infrastructure, and comprehensive fire suppression systems. The project was delivered on schedule with zero LTI incidents."
+          data-img="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80" alt="Fiber Cable Plant Pune" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Industrial</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pune, Maharashtra
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2023
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Fiber &amp; Cable Production Plant — Civil &amp; MEP</div>
+            <div class="proj-desc">Temperature-controlled fiber optic cable manufacturing facility with precision HVAC for cable drawing lines, full electrical infrastructure, fire suppression, and industrial MEP services. Zero LTI delivery.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">Industrial</span>
+              <span class="proj-tag">PEB Structure</span>
+              <span class="proj-tag">Precision HVAC</span>
+              <span class="proj-tag">Fire Suppression</span>
+              <span class="proj-tag">95,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ④ Machinery Manufacturing Unit — India -->
+        <div class="proj-card" data-cat="manufacturing"
+          data-title="Machinery Manufacturing Unit — Turnkey EPC"
+          data-client="Confidential (Engineering OEM)"
+          data-location="Greater Noida, Uttar Pradesh, India"
+          data-scope="Civil Works, PEB Structure, MEP, Electrical, Overhead Crane Systems, Fire Fighting"
+          data-area="1,10,000 sq.ft."
+          data-year="2022"
+          data-desc="Turnkey EPC delivery of a heavy machinery manufacturing unit near Greater Noida. The project included RCC civil works, pre-engineered building erection, overhead EOT crane installations, high-power electrical systems, industrial HVAC, compressed air systems, and complete fire protection. Project completed within the 14-month contract schedule."
+          data-img="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=80" alt="Machinery Manufacturing Unit" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Manufacturing · EPC</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Greater Noida, UP
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2022
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Machinery Manufacturing Unit — Turnkey EPC</div>
+            <div class="proj-desc">Heavy manufacturing unit with PEB structure, EOT crane installations, high-power electrical systems, industrial HVAC, compressed air, and fire protection. Completed within 14-month schedule.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">Turnkey EPC</span>
+              <span class="proj-tag">PEB</span>
+              <span class="proj-tag">EOT Cranes</span>
+              <span class="proj-tag">Industrial HVAC</span>
+              <span class="proj-tag">1,10,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ⑤ Industrial Project — Indonesia -->
+        <div class="proj-card" data-cat="international mep"
+          data-title="Industrial MEP Project — Jakarta"
+          data-client="Confidential (Manufacturing Client)"
+          data-location="Jakarta, Indonesia"
+          data-scope="Full MEP Services, HVAC Systems, Electrical LT, Fire Detection & Suppression"
+          data-area="55,000 sq.ft."
+          data-year="2020"
+          data-desc="Jianan's first major project in Indonesia — complete MEP scope for an industrial manufacturing facility in Jakarta. Scope covered LT electrical distribution, HVAC duct networks, chilled water piping, fire alarm and suppression systems, and plumbing. Executed by a coordinated team of Indian engineers and local Indonesian supervisors."
+          data-img="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=800&q=80" alt="Industrial MEP Jakarta Indonesia" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">MEP · International</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Jakarta, Indonesia
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2020
+              </span>
+              <span class="country-badge">🇮🇩 Indonesia</span>
+            </div>
+            <div class="proj-title">Industrial MEP Project — Jakarta, Indonesia</div>
+            <div class="proj-desc">Complete MEP delivery for an industrial facility in Jakarta — LT electrical, HVAC duct networks, chilled water piping, fire alarm and suppression systems. Led by Indian engineers with local Indonesian supervisors.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">International</span>
+              <span class="proj-tag">Full MEP</span>
+              <span class="proj-tag">HVAC</span>
+              <span class="proj-tag">Fire Systems</span>
+              <span class="proj-tag">Indonesia</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ⑥ Civil Infrastructure — Saudi Arabia -->
+        <div class="proj-card" data-cat="international infrastructure"
+          data-title="Infrastructure Civil Works — Saudi Arabia"
+          data-client="Confidential (Saudi Contractor)"
+          data-location="Riyadh, Saudi Arabia"
+          data-scope="Civil Construction, RCC Structures, Roads & Drainage, Site Development"
+          data-area="Large Scale Civil"
+          data-year="2019"
+          data-desc="Jianan provided subcontracting civil works expertise for a major infrastructure project in Riyadh, Saudi Arabia. Scope included RCC structural works, earthworks, site grading, internal roads, storm water drainage networks, and compound boundary works. Executed in compliance with Saudi Building Code and client specifications."
+          data-img="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80" alt="Infrastructure Saudi Arabia" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Infrastructure · International</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Riyadh, Saudi Arabia
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2019
+              </span>
+              <span class="country-badge">🇸🇦 Saudi Arabia</span>
+            </div>
+            <div class="proj-title">Infrastructure Civil Works — Riyadh, Saudi Arabia</div>
+            <div class="proj-desc">Large-scale civil subcontracting — RCC structures, earthworks, site grading, internal roads and storm water drainage networks executed in compliance with Saudi Building Code standards.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">International</span>
+              <span class="proj-tag">Civil Works</span>
+              <span class="proj-tag">Infrastructure</span>
+              <span class="proj-tag">Saudi Arabia</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ⑦ Industrial Plant — Egypt -->
+        <div class="proj-card" data-cat="international industrial"
+          data-title="Industrial Plant Civil & MEP — Egypt"
+          data-client="Confidential (Industrial Client)"
+          data-location="Cairo, Egypt"
+          data-scope="Civil Construction, MEP, HVAC, Electrical Systems"
+          data-area="70,000 sq.ft."
+          data-year="2021"
+          data-desc="Overseas subcontracting project in Egypt involving civil construction and complete MEP works for an industrial plant near Cairo. Jianan deployed an experienced site team and coordinated with local Egyptian contractors for materials procurement, ensuring quality and timeline adherence despite cross-border logistics challenges."
+          data-img="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Industrial Plant Egypt" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Industrial · International</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Cairo, Egypt
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2021
+              </span>
+              <span class="country-badge">🇪🇬 Egypt</span>
+            </div>
+            <div class="proj-title">Industrial Plant Civil &amp; MEP — Cairo, Egypt</div>
+            <div class="proj-desc">Overseas civil and MEP subcontracting project with cross-border logistics management, local Egyptian contractor coordination, and stringent quality control throughout execution.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">International</span>
+              <span class="proj-tag">Civil + MEP</span>
+              <span class="proj-tag">Egypt</span>
+              <span class="proj-tag">70,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ⑧ Sri Lanka Infrastructure -->
+        <div class="proj-card" data-cat="international infrastructure"
+          data-title="Civil & Road Infrastructure — Sri Lanka"
+          data-client="Confidential (Government)"
+          data-location="Colombo, Sri Lanka"
+          data-scope="Road Construction, Civil Structures, Drainage Systems, Site Development"
+          data-area="Road & Site Infrastructure"
+          data-year="2018"
+          data-desc="Infrastructure subcontracting project in Sri Lanka covering road construction, civil structures, site development, and drainage systems. Jianan contributed engineering expertise and project management support to ensure delivery in line with international quality standards and local regulatory requirements."
+          data-img="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Sri Lanka Infrastructure" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">Infrastructure</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Colombo, Sri Lanka
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2018
+              </span>
+              <span class="country-badge">🇱🇰 Sri Lanka</span>
+            </div>
+            <div class="proj-title">Civil &amp; Road Infrastructure — Colombo, Sri Lanka</div>
+            <div class="proj-desc">Road construction, civil structures, site development, and drainage infrastructure delivered to international quality standards with full local regulatory compliance.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">International</span>
+              <span class="proj-tag">Road Construction</span>
+              <span class="proj-tag">Infrastructure</span>
+              <span class="proj-tag">Sri Lanka</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ⑨ MEP Commercial — Noida -->
+        <div class="proj-card" data-cat="mep"
+          data-title="Commercial Complex MEP — Noida"
+          data-client="Confidential (Real Estate Developer)"
+          data-location="Sector 132, Noida, India"
+          data-scope="Complete MEP, HVAC, Electrical, Fire Safety, Plumbing, ELV Systems"
+          data-area="2,50,000 sq.ft."
+          data-year="2023"
+          data-desc="Full MEP fit-out for a Grade-A commercial complex in Sector 132, Noida — close to Jianan's own registered office. Scope covered central HVAC system with BMS integration, LT electrical distribution, fire detection and suppression, full plumbing and drainage, ELV systems including structured cabling, CCTV, and access control."
+          data-img="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80" alt="Commercial Complex MEP Noida" loading="lazy">
+            <span class="proj-status-badge badge-completed">Completed</span>
+            <span class="proj-cat-badge">MEP · Commercial</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Noida, India
+              </span>
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                2023
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Grade-A Commercial Complex MEP — Noida</div>
+            <div class="proj-desc">Full MEP fit-out for a Grade-A commercial tower — central HVAC with BMS, LT electrical, fire systems, plumbing, structured cabling, CCTV, and access control. 2,50,000 sq.ft. delivery.</div>
+            <div class="proj-tags">
+              <span class="proj-tag">Full MEP</span>
+              <span class="proj-tag">BMS</span>
+              <span class="proj-tag">Commercial</span>
+              <span class="proj-tag">ELV</span>
+              <span class="proj-tag">2,50,000 sq.ft.</span>
+            </div>
+            <button class="proj-link view-details-btn">View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+
+      </div><!-- end grid -->
+
+      <!-- Load More -->
+      <div class="text-center mt-12">
+        <button id="load-more-btn" class="btn-primary" style="background:transparent;color:#1E88E5;border:2px solid #1E88E5;box-shadow:none;">
+          Load More Projects
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       RUNNING PROJECTS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-24" style="background:#F1F5F9;" aria-label="Running Projects">
+    <div class="container">
+      <div class="mb-12">
+        <div class="section-label">Currently Active</div>
+        <h2 class="font-heading font-bold text-dark" style="font-size:clamp(1.8rem,3vw,2.5rem);">
+          Running <span style="color:#1E88E5;">Projects</span>
+        </h2>
+        <p class="text-steel font-body mt-3 max-w-xl">Projects currently under active construction and execution by Jianan Engineering teams across India and overseas.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 running-projects-grid">
+
+        <!-- R1 -->
+        <div class="proj-card proj-card-running">
+          <div class="proj-img-wrap" style="height:200px;">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Running Project Industrial UP" loading="lazy">
+            <span class="proj-status-badge badge-running">In Progress</span>
+            <span class="proj-cat-badge">Industrial · EPC</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Uttar Pradesh, India
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Industrial Manufacturing Complex — EPC</div>
+            <div class="proj-desc">Large-scale industrial manufacturing complex involving full civil, structural PEB, MEP, and utility systems. Greenfield project execution currently at structural stage.</div>
+            <!-- Progress -->
+            <div style="margin:0.75rem 0 0.25rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:600;color:#0F172A;">Overall Progress</span>
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:700;color:#1E88E5;">62%</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:62%;"></div></div>
+            </div>
+            <div class="proj-tags mt-2">
+              <span class="proj-tag">EPC</span>
+              <span class="proj-tag">PEB Structure</span>
+              <span class="proj-tag">Full MEP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R2 -->
+        <div class="proj-card proj-card-running">
+          <div class="proj-img-wrap" style="height:200px;">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=700&q=80" alt="Running MEP Project Indonesia" loading="lazy">
+            <span class="proj-status-badge badge-running">In Progress</span>
+            <span class="proj-cat-badge">MEP · International</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Surabaya, Indonesia
+              </span>
+              <span class="country-badge">🇮🇩 Indonesia</span>
+            </div>
+            <div class="proj-title">MEP Works — Manufacturing Facility, Surabaya</div>
+            <div class="proj-desc">Complete MEP scope for a new manufacturing facility in Surabaya. Currently in HVAC duct installation and electrical cabling phase with commissioning planned in Q3.</div>
+            <div style="margin:0.75rem 0 0.25rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:600;color:#0F172A;">Overall Progress</span>
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:700;color:#1E88E5;">48%</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:48%;"></div></div>
+            </div>
+            <div class="proj-tags mt-2">
+              <span class="proj-tag">Full MEP</span>
+              <span class="proj-tag">HVAC</span>
+              <span class="proj-tag">Indonesia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- R3 -->
+        <div class="proj-card proj-card-running">
+          <div class="proj-img-wrap" style="height:200px;">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80" alt="Running Electronics Plant" loading="lazy">
+            <span class="proj-status-badge badge-running">In Progress</span>
+            <span class="proj-cat-badge">Manufacturing</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">
+              <span class="proj-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Noida, Uttar Pradesh
+              </span>
+              <span class="country-badge">🇮🇳 India</span>
+            </div>
+            <div class="proj-title">Electronics Assembly Plant — MEP &amp; Civil</div>
+            <div class="proj-desc">Civil and MEP works for a precision electronics assembly facility near Noida. ESD flooring, clean-zone HVAC, and controlled electrical environments under active construction.</div>
+            <div style="margin:0.75rem 0 0.25rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:600;color:#0F172A;">Overall Progress</span>
+                <span style="font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:700;color:#1E88E5;">35%</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:35%;"></div></div>
+            </div>
+            <div class="proj-tags mt-2">
+              <span class="proj-tag">Clean Zone HVAC</span>
+              <span class="proj-tag">ESD Flooring</span>
+              <span class="proj-tag">MEP</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       GLOBAL REACH
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-24 bg-dark" aria-label="Global Reach">
+    <div class="container">
+      <div class="text-center mb-14">
+        <div class="section-label" style="justify-content:center;">International Footprint</div>
+        <h2 class="font-heading font-bold text-white mb-4" style="font-size:clamp(1.8rem,3vw,2.5rem);">
+          Projects Across <span style="color:#1E88E5;">50+ Countries</span>
+        </h2>
+        <p class="text-white/55 font-body max-w-2xl mx-auto">
+          Jianan Engineering and its global group partners have successfully delivered 100+ major projects spanning industrial, civil, and infrastructure sectors across Asia, Middle East, Africa, and beyond.
+        </p>
+      </div>
+
+      <div class="country-grid mb-12">
+        <div class="country-item"><span style="font-size:1.5rem;">🇮🇳</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">India</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">HQ · 80+ Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇸🇦</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Saudi Arabia</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Active Operations</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇮🇩</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Indonesia</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Active Operations</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇪🇬</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Egypt</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇶🇦</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Qatar</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇲🇺</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Mauritius</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇱🇰</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Sri Lanka</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇸🇳</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Senegal</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇲🇻</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Maldives</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇰🇭</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Cambodia</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇨🇬</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Congo</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+        <div class="country-item"><span style="font-size:1.5rem;">🇧🇴</span><div><div style="color:#fff;font-size:0.85rem;font-family:'Poppins',sans-serif;font-weight:600;">Bolivia</div><div style="color:rgba(255,255,255,0.4);font-size:0.7rem;font-family:'Inter',sans-serif;">Completed Projects</div></div></div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="proj-stats-row">
+        <div class="proj-stat-cell">
+          <div class="font-heading font-black" style="font-size:2.5rem;line-height:1;background:linear-gradient(135deg,#1E88E5,#28B463);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">100+</div>
+          <div class="text-white/55 text-sm font-body mt-2">Major Projects Executed</div>
+        </div>
+        <div class="proj-stat-cell">
+          <div class="font-heading font-black" style="font-size:2.5rem;line-height:1;background:linear-gradient(135deg,#28B463,#1E88E5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">50+</div>
+          <div class="text-white/55 text-sm font-body mt-2">Countries of Operation</div>
+        </div>
+        <div class="proj-stat-cell">
+          <div class="font-heading font-black" style="font-size:2.5rem;line-height:1;background:linear-gradient(135deg,#1E88E5,#28B463);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">8+</div>
+          <div class="text-white/55 text-sm font-body mt-2">Industry Sectors</div>
+        </div>
+        <div class="proj-stat-cell">
+          <div class="font-heading font-black" style="font-size:2.5rem;line-height:1;background:linear-gradient(135deg,#28B463,#1E88E5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Zero</div>
+          <div class="text-white/55 text-sm font-body mt-2">LTI — 3 Consecutive Years</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════════════ -->
+  <section class="cta-section py-24" aria-label="CTA">
+    <div class="container relative z-10 text-center">
+      <div class="cta-content max-w-2xl mx-auto">
+        <div class="section-label" style="justify-content:center;color:rgba(255,255,255,0.45);">Your Project Next</div>
+        <h2 class="font-heading font-black text-white mb-6 mt-2" style="font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2;">
+          Ready to Add Your Project to <span style="color:#1E88E5;">Our Portfolio?</span>
+        </h2>
+        <p class="text-white/60 font-body mb-8 leading-relaxed">Whether it's a greenfield plant, an MEP fit-out, or a complex international EPC project — our team is ready to deliver.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="contact.html" class="btn-primary" style="padding:1rem 2.5rem;font-size:1rem;">Discuss Your Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="services.html" class="btn-secondary" style="padding:1rem 2.5rem;font-size:1rem;">Our Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="container" style="padding-top:4rem;padding-bottom:2rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;margin-bottom:3rem;">
+        <div class="footer-col">
+          <div style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:1rem;">JI<span style="color:#1E88E5;">ANAN</span><div style="font-size:0.6rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;margin-top:-4px;font-family:'Inter',sans-serif;">Engineering Pvt. Ltd.</div></div>
+          <p style="font-size:0.875rem;line-height:1.75;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">511, Tower A, ATS Bouquet, Sector 132, Noida. Delivering EPC & MEP excellence across 50+ countries since 2004.</p>
+          <div style="display:flex;gap:0.75rem;">
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Project Types</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="projects.html">Industrial EPC</a></li>
+            <li><a href="projects.html">Manufacturing Plants</a></li>
+            <li><a href="projects.html">MEP Projects</a></li>
+            <li><a href="projects.html">Infrastructure</a></li>
+            <li><a href="projects.html">International Projects</a></li>
+            <li><a href="projects.html">Commercial MEP</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span style="font-size:0.875rem;line-height:1.6;color:rgba(255,255,255,0.55);">511, Tower A, ATS Bouquet<br>Sector 132, Noida — 201304</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div style="display:flex;flex-direction:column;gap:0.2rem;">
+                <a href="tel:+917310544030" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">+91 73105 44030</a>
+                <a href="tel:+918650231231" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">+91 86502 31231</a>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@jianan.in" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">info@jianan.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);">&copy; <span id="footer-year"></span> Jianan Engineering Pvt. Ltd. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Privacy Policy</a>
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════
+       PROJECT DETAIL MODAL
+  ══════════════════════════════════════════════════════ -->
+  <div id="proj-modal" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="modal-box" style="position:relative;">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="modal-img" class="modal-img" src="" alt="">
+      <div class="modal-body">
+        <div id="modal-cat" style="display:inline-block;background:linear-gradient(135deg,#EFF6FF,#ECFDF5);color:#1E88E5;font-size:0.7rem;font-weight:700;font-family:'Inter',sans-serif;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.85rem;border-radius:100px;margin-bottom:1rem;"></div>
+        <h2 id="modal-title" class="font-heading font-bold text-dark mb-1" style="font-size:1.5rem;line-height:1.3;"></h2>
+        <p id="modal-desc" class="text-steel font-body leading-relaxed mt-3 mb-5"></p>
+        <table class="scope-table">
+          <tr><td>Client</td><td id="modal-client"></td></tr>
+          <tr><td>Location</td><td id="modal-location"></td></tr>
+          <tr><td>Scope of Work</td><td id="modal-scope"></td></tr>
+          <tr><td>Project Area</td><td id="modal-area"></td></tr>
+          <tr><td>Year</td><td id="modal-year"></td></tr>
+        </table>
+        <div class="mt-6 flex gap-3 flex-wrap">
+          <a href="contact.html" class="btn-primary" style="font-size:0.875rem;">Discuss Similar Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <button id="modal-close-btn-2" class="btn-secondary" style="color:#0F172A;border-color:rgba(15,23,42,0.2);">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floats -->
+  <a href="https://wa.me/917310544030" class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/navbar.js"></script>
+
+  <script>
+
+    // Load Navbar
+fetch("components/navbar.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("navbar").innerHTML = data;
+  });
+
+// Load Footer
+fetch("components/footer.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    document.addEventListener('pageReady', initProjects);
+    window.addEventListener('load', initProjects);
+    let _done = false;
+
+    function initProjects() {
+      if (_done) return; _done = true;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Banner
+      gsap.from('.banner-label',   { opacity:0, y:20, duration:0.7, ease:'power2.out', delay:0.35 });
+      gsap.from('.banner-heading', { opacity:0, y:40, duration:0.85, ease:'power3.out', delay:0.5 });
+      gsap.from('.banner-sub',     { opacity:0, y:30, duration:0.7,  ease:'power2.out', delay:0.7 });
+      gsap.from('.page-banner .flex > div', { opacity:0, y:20, duration:0.55, stagger:0.1, ease:'power2.out', delay:0.9 });
+
+      // Cards
+      gsap.from('.proj-card', {
+        opacity:0, y:55, duration:0.65, stagger:0.1, ease:'power3.out',
+        scrollTrigger: { trigger:'#completed-grid', start:'top 82%' }
+      });
+
+     // First ensure cards are visible
+gsap.set('.running-projects-grid .proj-card', { opacity: 1, x: 0 });
+// Then animate if needed
+gsap.from('.running-projects-grid .proj-card', {
+  opacity: 0, x: -40, duration: 0.65, stagger: 0.12, ease: 'power2.out',
+  scrollTrigger: { trigger: '.running-projects-grid', start: 'top 85%' }
+});
+
+      // Country grid
+      gsap.from('.country-item', {
+        opacity:0, scale:0.88, duration:0.45, stagger:0.05, ease:'back.out(1.5)',
+        scrollTrigger: { trigger:'.country-grid', start:'top 82%' }
+      });
+
+      // Stats
+      gsap.from('.proj-stat-cell', {
+        opacity:0, y:30, duration:0.55, stagger:0.1, ease:'power2.out',
+        scrollTrigger: { trigger:'.proj-stats-row', start:'top 85%' }
+      });
+
+      // CTA
+      gsap.from('.cta-content > *', {
+        opacity:0, y:40, duration:0.65, stagger:0.12, ease:'power2.out',
+        scrollTrigger: { trigger:'.cta-content', start:'top 80%' }
+      });
+
+      // Footer
+      gsap.from('#footer .footer-col', {
+        opacity:0, y:30, duration:0.55, stagger:0.1, ease:'power2.out',
+        scrollTrigger: { trigger:'#footer', start:'top 85%' }
+      });
+
+      // ── Progress bars animation on scroll ──
+      document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+        const targetW = bar.style.width;
+        bar.style.width = '0%';
+        ScrollTrigger.create({
+          trigger: bar,
+          start: 'top 90%',
+          onEnter: () => { bar.style.width = targetW; }
+        });
+      });
+
+      // ── Filter ──
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#completed-grid .proj-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+
+          cards.forEach(card => {
+            const cats = card.dataset.cat || '';
+            const show = filter === 'all' || cats.includes(filter);
+            if (show) {
+              card.style.display = '';
+              gsap.fromTo(card, { opacity:0, y:20 }, { opacity:1, y:0, duration:0.45, ease:'power2.out' });
+            } else {
+              gsap.to(card, { opacity:0, duration:0.2, onComplete:() => card.style.display='none' });
+            }
+          });
+        });
+      });
+
+      // ── Load More ──
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          // In a real site this would fetch more; here we show a message
+          loadMoreBtn.textContent = 'All projects displayed';
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.style.opacity = '0.5';
+          loadMoreBtn.style.cursor = 'default';
+        });
+      }
+
+      // ── Modal ──
+      const modal = document.getElementById('proj-modal');
+      const modalImg = document.getElementById('modal-img');
+
+      function openModal(card) {
+        modalImg.src        = card.dataset.img || '';
+        modalImg.alt        = card.dataset.title || '';
+        document.getElementById('modal-title').textContent    = card.dataset.title    || '';
+        document.getElementById('modal-desc').textContent     = card.dataset.desc     || '';
+        document.getElementById('modal-client').textContent   = card.dataset.client   || '—';
+        document.getElementById('modal-location').textContent = card.dataset.location || '—';
+        document.getElementById('modal-scope').textContent    = card.dataset.scope    || '—';
+        document.getElementById('modal-area').textContent     = card.dataset.area     || '—';
+        document.getElementById('modal-year').textContent     = card.dataset.year     || '—';
+        document.getElementById('modal-cat').textContent      = (card.dataset.cat || 'Project').replace(/\b\w/g, c => c.toUpperCase());
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.view-details-btn').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.closest('.proj-card')));
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-close-btn-2').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    }
+  </script>
+</body>
+</html>

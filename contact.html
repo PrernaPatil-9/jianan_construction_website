@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Jianan Engineering Pvt. Ltd. — 511, Tower A, ATS Bouquet, Sector 132, Noida. Call +91 73105 44030 or email info@jianan.in for EPC & MEP project inquiries.">
+  <meta property="og:title" content="Contact Us — Jianan Engineering Pvt. Ltd.">
+  <meta property="og:description" content="Get in touch with Jianan Engineering for EPC, MEP, Civil and Industrial Construction project inquiries across India and internationally.">
+  <meta property="og:type" content="website">
+  <title>Contact Us — Jianan Engineering Pvt. Ltd.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#1E88E5', dark: '#1565C0', light: '#EFF6FF' },
+            secondary: { DEFAULT: '#28B463', dark: '#1E8449', light: '#ECFDF5' },
+            dark:   '#0F172A',
+            darker: '#060D1A',
+            light:  '#F8FAFC',
+            steel:  '#64748B',
+            border: 'rgba(15,23,42,0.08)',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── Banner ── */
+    .page-banner {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .page-banner-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.72) 55%, rgba(30,136,229,0.25) 100%),
+        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80') center/cover no-repeat;
+    }
+    .page-banner-diagonal {
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 100px;
+      background: #F8FAFC;
+      clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ── Info card ── */
+    .info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,0.07);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(30,136,229,0.1);
+      border-color: rgba(30,136,229,0.18);
+    }
+    .info-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #EFF6FF, #ECFDF5);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .info-card:hover .info-icon {
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+    }
+    .info-card:hover .info-icon svg { stroke: white; }
+
+    /* ── Contact form ── */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid rgba(15,23,42,0.07);
+      box-shadow: 0 12px 48px rgba(15,23,42,0.08);
+    }
+
+    .form-group { margin-bottom: 1.35rem; position: relative; }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: #374151;
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.01em;
+    }
+    .form-label span { color: #EF4444; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.8rem 1.1rem;
+      border: 1.5px solid rgba(15,23,42,0.12);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      background: #F8FAFC;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      outline: none;
+      appearance: none;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: #94A3B8; }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: #1E88E5;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(30,136,229,0.12);
+    }
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+    }
+
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+    .form-error-msg {
+      font-size: 0.75rem;
+      color: #EF4444;
+      font-family: 'Inter', sans-serif;
+      margin-top: 0.35rem;
+      display: none;
+    }
+    .form-input.error + .form-error-msg,
+    .form-select.error + .form-error-msg,
+    .form-textarea.error + .form-error-msg { display: block; }
+
+    /* Submit button loading */
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #1E88E5, #1565C0);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(30,136,229,0.4);
+    }
+    .btn-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-submit-text, .btn-submit-loader, .btn-submit-success { transition: opacity 0.25s; }
+    .btn-submit-loader, .btn-submit-success { position: absolute; }
+
+    /* Spinner */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Character counter */
+    .char-counter {
+      text-align: right;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      font-family: 'Inter', sans-serif;
+      margin-top: 0.3rem;
+    }
+    .char-counter.warn { color: #F59E0B; }
+    .char-counter.over { color: #EF4444; }
+
+    /* ── Quick contact channel cards ── */
+    .channel-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(15,23,42,0.07);
+      background: #fff;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .channel-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(15,23,42,0.1);
+      border-color: rgba(30,136,229,0.2);
+    }
+    .channel-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Map embed wrapper ── */
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(15,23,42,0.08);
+      box-shadow: 0 12px 40px rgba(15,23,42,0.1);
+      position: relative;
+    }
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: none;
+    }
+
+    /* Map overlay card */
+    .map-address-card {
+      position: absolute;
+      top: 1.5rem; left: 1.5rem;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.14);
+      max-width: 280px;
+      border: 1px solid rgba(15,23,42,0.06);
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-item {
+      border-bottom: 1px solid rgba(15,23,42,0.07);
+    }
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      gap: 1rem;
+    }
+    .faq-question {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #0F172A;
+      transition: color 0.25s;
+    }
+    .faq-trigger:hover .faq-question { color: #1E88E5; }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(15,23,42,0.12);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s, transform 0.35s;
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+      border-color: transparent;
+      transform: rotate(45deg);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-icon svg { stroke: white; }
+    .faq-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .faq-body.open { max-height: 400px; }
+    .faq-answer {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: #64748B;
+      line-height: 1.75;
+      padding-bottom: 1.25rem;
+    }
+
+    /* ── Office info strip ── */
+    .office-strip {
+      background: linear-gradient(135deg, #0F172A 0%, #1a2744 100%);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .office-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .office-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .office-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+      flex-shrink: 0;
+      margin-top: 5px;
+      box-shadow: 0 0 0 3px rgba(30,136,229,0.2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      z-index: 9999;
+      padding: 0.85rem 1.75rem;
+      border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-success { background: linear-gradient(135deg, #28B463, #1E8449); }
+    .toast-error   { background: linear-gradient(135deg, #EF4444, #DC2626); }
+  </style>
+</head>
+
+<body class="bg-light text-dark overflow-x-hidden">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="page-loader" role="status" aria-label="Loading">
+    <div class="loader-logo">JI<span>ANAN</span></div>
+    <div class="loader-bar-track"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+   <div id="navbar"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE BANNER
+  ══════════════════════════════════════════════════════ -->
+  <section class="page-banner" aria-label="Contact page banner">
+    <div class="page-banner-bg"></div>
+    <div class="container relative z-10">
+      <div class="flex items-center gap-2 mb-5" style="font-size:0.8rem;color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;">
+        <a href="index.html" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color:#fff;">Contact Us</span>
+      </div>
+      <div class="section-label banner-label" style="color:rgba(255,255,255,0.6);">Get In Touch</div>
+      <h1 class="banner-heading font-heading font-black text-white mt-2" style="font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.15;max-width:640px;">
+        Let's Build Something <span style="color:#1E88E5;">Extraordinary</span>
+      </h1>
+      <p class="banner-sub text-white/65 font-body mt-4 max-w-xl leading-relaxed">
+        Tell us about your project. Our engineering team responds within 24 hours with a tailored assessment and next steps.
+      </p>
+
+      <!-- Quick contact strip in banner -->
+      <div class="flex flex-wrap gap-4 mt-8 banner-contacts">
+        <a href="tel:+917310544030" style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.8);font-family:'Inter',sans-serif;font-size:0.875rem;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 73105 44030
+        </a>
+        <span style="color:rgba(255,255,255,0.2);">|</span>
+        <a href="tel:+918650231231" style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.8);font-family:'Inter',sans-serif;font-size:0.875rem;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">
+          +91 86502 31231
+        </a>
+        <span style="color:rgba(255,255,255,0.2);">|</span>
+        <a href="mailto:info@jianan.in" style="display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.8);font-family:'Inter',sans-serif;font-size:0.875rem;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@jianan.in
+        </a>
+      </div>
+    </div>
+    <div class="page-banner-diagonal" aria-hidden="true"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       QUICK CHANNEL CARDS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-14 bg-light" aria-label="Contact channels">
+    <div class="container">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 channel-cards">
+
+        <a href="tel:+917310544030" class="channel-card">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="font-heading font-bold text-dark text-sm mb-1">Call Us</div>
+            <div class="text-primary font-body font-semibold text-sm">+91 73105 44030</div>
+            <div class="text-steel text-xs font-body mt-0.5">Mon–Sat, 9am–6pm IST</div>
+          </div>
+        </a>
+
+        <a href="mailto:info@jianan.in" class="channel-card">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="font-heading font-bold text-dark text-sm mb-1">Email Us</div>
+            <div class="text-secondary font-body font-semibold text-sm">info@jianan.in</div>
+            <div class="text-steel text-xs font-body mt-0.5">Reply within 24 hours</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/917310544030?text=Hello%20Jianan%20Engineering,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </div>
+          <div>
+            <div class="font-heading font-bold text-dark text-sm mb-1">WhatsApp</div>
+            <div style="color:#25D366;" class="font-body font-semibold text-sm">Chat Instantly</div>
+            <div class="text-steel text-xs font-body mt-0.5">Quick project queries</div>
+          </div>
+        </a>
+
+        <a href="https://maps.google.com/?q=ATS+Bouquet+Sector+132+Noida" target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="font-heading font-bold text-dark text-sm mb-1">Visit Office</div>
+            <div style="color:#F97316;" class="font-body font-semibold text-sm">Get Directions</div>
+            <div class="text-steel text-xs font-body mt-0.5">Sector 132, Noida</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN CONTACT SECTION — Form + Info
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20" style="background:#F1F5F9;" aria-label="Contact Form and Info">
+    <div class="container">
+      <div class="grid lg:grid-cols-5 gap-12 items-start">
+
+        <!-- ── LEFT: Contact Info (2 cols) ── -->
+        <div class="lg:col-span-2 contact-info">
+
+          <div class="section-label">Reach Us</div>
+          <h2 class="font-heading font-bold text-dark mb-3" style="font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.2;">
+            We're Always <span style="color:#1E88E5;">Available</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-8">
+            Our project team is ready to discuss your requirements, provide a preliminary assessment, and guide you through the next steps. No project is too big or too small.
+          </p>
+
+          <!-- Info cards -->
+          <div class="flex flex-col gap-4 mb-8">
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-dark text-sm mb-1">Registered Office</div>
+                <div class="text-steel font-body text-sm leading-relaxed">511, Tower A, ATS Bouquet,<br>Sector 132, Noida — 201304,<br>Uttar Pradesh, India</div>
+                <a href="https://maps.google.com/?q=ATS+Bouquet+Sector+132+Noida" target="_blank" rel="noopener" class="animated-link text-primary text-xs font-medium mt-1.5 inline-block">Open in Google Maps →</a>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-dark text-sm mb-1">Site Office</div>
+                <div class="text-steel font-body text-sm leading-relaxed">503, Nicholas-1, Supertech Czar,<br>Greater Noida, Uttar Pradesh, India</div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-dark text-sm mb-1">Phone Numbers</div>
+                <a href="tel:+917310544030" class="text-steel font-body text-sm block hover:text-primary transition-colors">+91 73105 44030</a>
+                <a href="tel:+918650231231" class="text-steel font-body text-sm block hover:text-primary transition-colors">+91 86502 31231</a>
+                <div class="text-steel/60 text-xs font-body mt-1">Mon–Sat · 9:00 AM – 6:00 PM IST</div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="font-heading font-bold text-dark text-sm mb-1">Email</div>
+                <a href="mailto:info@jianan.in" class="text-steel font-body text-sm block hover:text-primary transition-colors">info@jianan.in</a>
+                <div class="text-steel/60 text-xs font-body mt-1">We reply within 24 business hours</div>
+              </div>
+            </div>
+
+          </div><!-- end info cards -->
+
+          <!-- Social -->
+          <div>
+            <div class="font-heading font-semibold text-dark text-sm mb-3">Follow Us</div>
+            <div class="flex gap-3">
+              <a href="#" class="social-link" aria-label="LinkedIn" style="width:42px;height:42px;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Twitter / X" style="width:42px;height:42px;">
+                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Facebook" style="width:42px;height:42px;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="YouTube" style="width:42px;height:42px;">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="#F1F5F9" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div><!-- end contact info -->
+
+        <!-- ── RIGHT: Contact Form (3 cols) ── -->
+        <div class="lg:col-span-3">
+          <div class="contact-form-wrap">
+            <div class="mb-6">
+              <h3 class="font-heading font-bold text-dark mb-1" style="font-size:1.3rem;">Send Us a Project Inquiry</h3>
+              <p class="text-steel font-body text-sm">Fill in the details below and our engineering team will respond within 24 hours.</p>
+            </div>
+
+            <form id="contact-form" novalidate autocomplete="off">
+
+              <!-- Name + Company row -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="form-group">
+                  <label class="form-label" for="f-name">Full Name <span>*</span></label>
+                  <input type="text" id="f-name" name="name" class="form-input" placeholder="Rajesh Kumar" required maxlength="80">
+                  <div class="form-error-msg">Please enter your full name.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-company">Company Name <span>*</span></label>
+                  <input type="text" id="f-company" name="company" class="form-input" placeholder="ABC Pharma Pvt. Ltd." required maxlength="100">
+                  <div class="form-error-msg">Please enter your company name.</div>
+                </div>
+              </div>
+
+              <!-- Email + Phone row -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="form-group">
+                  <label class="form-label" for="f-email">Email Address <span>*</span></label>
+                  <input type="email" id="f-email" name="email" class="form-input" placeholder="rajesh@company.com" required maxlength="120">
+                  <div class="form-error-msg">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-phone">Phone Number <span>*</span></label>
+                  <input type="tel" id="f-phone" name="phone" class="form-input" placeholder="+91 98765 43210" required maxlength="20">
+                  <div class="form-error-msg">Please enter your phone number.</div>
+                </div>
+              </div>
+
+              <!-- Service + Industry row -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="form-group">
+                  <label class="form-label" for="f-service">Service Required <span>*</span></label>
+                  <select id="f-service" name="service" class="form-select" required>
+                    <option value="">Select a service...</option>
+                    <option value="civil">Civil Works</option>
+                    <option value="structural">Structural / PEB</option>
+                    <option value="mep">MEP Services</option>
+                    <option value="hvac">HVAC Systems</option>
+                    <option value="electrical">Electrical Systems</option>
+                    <option value="fire">Fire Fighting Systems</option>
+                    <option value="pm">Project Management (PMC)</option>
+                    <option value="epc">Turnkey EPC</option>
+                    <option value="multiple">Multiple Services</option>
+                    <option value="other">Other / Not Sure</option>
+                  </select>
+                  <div class="form-error-msg">Please select a service.</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-industry">Industry Sector</label>
+                  <select id="f-industry" name="industry" class="form-select">
+                    <option value="">Select your sector...</option>
+                    <option value="pharmaceutical">Pharmaceutical / Life Sciences</option>
+                    <option value="manufacturing">Industrial Manufacturing</option>
+                    <option value="electronics">Electronics / EMS</option>
+                    <option value="automotive">Automotive</option>
+                    <option value="infrastructure">Civil Infrastructure</option>
+                    <option value="renewable">Renewable Energy</option>
+                    <option value="commercial">Commercial / Real Estate</option>
+                    <option value="telecom">Telecom / Data Centers</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Project location + Budget row -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="form-group">
+                  <label class="form-label" for="f-location">Project Location</label>
+                  <input type="text" id="f-location" name="location" class="form-input" placeholder="Mumbai, Maharashtra / Jakarta, Indonesia" maxlength="120">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-budget">Approximate Project Value</label>
+                  <select id="f-budget" name="budget" class="form-select">
+                    <option value="">Select range...</option>
+                    <option value="under1cr">Under ₹1 Crore</option>
+                    <option value="1-5cr">₹1 – 5 Crore</option>
+                    <option value="5-25cr">₹5 – 25 Crore</option>
+                    <option value="25-100cr">₹25 – 100 Crore</option>
+                    <option value="100cr+">₹100 Crore+</option>
+                    <option value="international">International (USD)</option>
+                    <option value="tbd">TBD / Not Sure</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group">
+                <label class="form-label" for="f-message">Project Description <span>*</span></label>
+                <textarea id="f-message" name="message" class="form-textarea" placeholder="Briefly describe your project — scope, timeline, special requirements, current stage..." required maxlength="1000"></textarea>
+                <div class="char-counter"><span id="char-count">0</span> / 1000</div>
+                <div class="form-error-msg">Please describe your project (minimum 20 characters).</div>
+              </div>
+
+              <!-- How did you hear -->
+              <div class="form-group">
+                <label class="form-label" for="f-source">How did you find us?</label>
+                <select id="f-source" name="source" class="form-select">
+                  <option value="">Select...</option>
+                  <option value="google">Google Search</option>
+                  <option value="referral">Client / Partner Referral</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="existing">Existing Client</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <!-- Consent -->
+              <div class="form-group" style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1.5rem;">
+                <input type="checkbox" id="f-consent" name="consent" required style="margin-top:3px;width:16px;height:16px;accent-color:#1E88E5;flex-shrink:0;cursor:pointer;">
+                <label for="f-consent" style="font-size:0.8rem;color:#64748B;font-family:'Inter',sans-serif;line-height:1.6;cursor:pointer;">
+                  I agree that Jianan Engineering may contact me regarding this inquiry. I understand that my information will be handled in accordance with their <a href="#" style="color:#1E88E5;text-decoration:underline;">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn-submit" id="submit-btn">
+                <span class="btn-submit-text flex items-center gap-2">
+                  Send Project Inquiry
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+                </span>
+                <span class="btn-submit-loader" style="display:none;">
+                  <div class="spinner"></div>
+                </span>
+              </button>
+
+              <p style="font-size:0.75rem;color:#94A3B8;font-family:'Inter',sans-serif;text-align:center;margin-top:1rem;">
+                🔒 Your information is secure and will never be shared with third parties.
+              </p>
+
+            </form>
+          </div>
+        </div><!-- end form col -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAP SECTION
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 bg-light" aria-label="Office Location Map">
+    <div class="container">
+      <div class="text-center mb-12">
+        <div class="section-label" style="justify-content:center;">Find Us</div>
+        <h2 class="font-heading font-bold text-dark mb-2" style="font-size:clamp(1.6rem,2.5vw,2.2rem);">
+          Our <span style="color:#1E88E5;">Office Location</span>
+        </h2>
+        <p class="text-steel font-body text-sm max-w-md mx-auto">511, Tower A, ATS Bouquet, Sector 132, Noida — easily accessible from Delhi NCR and Greater Noida Expressway.</p>
+      </div>
+
+      <!-- Office info strip above map -->
+      <div class="office-strip mb-8">
+        <div class="office-item">
+          <div class="office-dot"></div>
+          <div>
+            <div class="font-heading font-bold text-white text-sm mb-1">Registered / Head Office</div>
+            <div class="text-white/55 text-xs font-body leading-relaxed">511, Tower A, ATS Bouquet<br>Sector 132, Noida — 201304<br>Uttar Pradesh, India</div>
+          </div>
+        </div>
+        <div class="office-item">
+          <div class="office-dot" style="background:linear-gradient(135deg,#28B463,#1E88E5);box-shadow:0 0 0 3px rgba(40,180,99,0.2);"></div>
+          <div>
+            <div class="font-heading font-bold text-white text-sm mb-1">Site Office</div>
+            <div class="text-white/55 text-xs font-body leading-relaxed">503, Nicholas-1, Supertech Czar<br>Greater Noida, Uttar Pradesh<br>India</div>
+          </div>
+        </div>
+        <div class="office-item">
+          <div class="office-dot" style="background:linear-gradient(135deg,#F97316,#EF4444);box-shadow:0 0 0 3px rgba(249,115,22,0.2);"></div>
+          <div>
+            <div class="font-heading font-bold text-white text-sm mb-1">Business Hours</div>
+            <div class="text-white/55 text-xs font-body leading-relaxed">Monday – Saturday<br>9:00 AM – 6:00 PM IST<br>Emergency: 24/7 on WhatsApp</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Map embed -->
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.1!2d77.389!3d28.502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce84890000001%3A0x1234567890abcdef!2sATS+Bouquet%2C+Sector+132%2C+Noida%2C+Uttar+Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Jianan Engineering Office Location — ATS Bouquet, Sector 132, Noida"
+          aria-label="Google Maps showing Jianan Engineering office at ATS Bouquet, Sector 132, Noida">
+        </iframe>
+
+        <!-- Floating address card -->
+        <div class="map-address-card">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div style="width:32px;height:32px;background:linear-gradient(135deg,#1E88E5,#28B463);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;color:#0F172A;">Jianan Engineering</div>
+          </div>
+          <div style="font-family:'Inter',sans-serif;font-size:0.78rem;color:#64748B;line-height:1.65;margin-bottom:0.75rem;">511, Tower A, ATS Bouquet,<br>Sector 132, Noida — 201304</div>
+          <a href="https://maps.google.com/?q=ATS+Bouquet+Sector+132+Noida" target="_blank" rel="noopener"
+            style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-family:'Inter',sans-serif;font-weight:600;color:#1E88E5;text-decoration:none;">
+            Open in Google Maps
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FAQ SECTION
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20" style="background:#F1F5F9;" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+        <div>
+          <div class="section-label">FAQ</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.6rem,2.5vw,2.2rem);line-height:1.2;">
+            Frequently Asked <span style="color:#1E88E5;">Questions</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-8">
+            Common questions from clients before they get in touch with our project team. Don't see yours? Just ask.
+          </p>
+
+          <!-- CTA box -->
+          <div style="background:linear-gradient(135deg,#0F172A,#1a2744);border-radius:20px;padding:2rem;">
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:0.5rem;">Still have questions?</div>
+            <p style="font-family:'Inter',sans-serif;font-size:0.875rem;color:rgba(255,255,255,0.55);line-height:1.65;margin-bottom:1.25rem;">Our engineering team is happy to answer any specific project questions in a quick 15-minute discovery call.</p>
+            <a href="tel:+917310544030" class="btn-primary" style="font-size:0.875rem;">
+              Call +91 73105 44030
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">What types of projects does Jianan Engineering handle?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">Jianan Engineering handles the full spectrum of industrial construction — from standalone MEP fit-outs (starting ₹50 Lakhs) to complete turnkey EPC projects exceeding ₹200 Crore. Our core sectors include pharmaceutical plants, electronics manufacturing, automotive facilities, industrial warehouses, data centers, commercial buildings, and civil infrastructure. We work across India and internationally in 50+ countries.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Do you take on international projects?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">Yes — we have active operations in Indonesia, Saudi Arabia, Egypt, Bangladesh, Sri Lanka, Qatar, Mauritius, Senegal, Maldives, Cambodia, and more. Our group network and international engineering partnerships allow us to mobilise quickly to any country. Contact us with your project location and we'll assess feasibility within 48 hours.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Can Jianan handle just one discipline (e.g., only HVAC)?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">Absolutely. While our strength is in multi-discipline EPC projects, we also take on single-discipline scopes — standalone HVAC, electrical systems, fire fighting, or civil works. We're equally comfortable as a specialised subcontractor on large projects or as the prime contractor on turnkey EPC delivery.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">What is your typical project lead time after contract signing?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">For medium-scale projects (5,000–50,000 sq.ft.), we can typically mobilise within 2–3 weeks of contract finalisation. For large EPC projects, engineering kick-off begins within 1 week and site mobilisation within 3–4 weeks. We structure our timelines against your production start date, not a generic calendar.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Are you ISO certified? What quality standards do you follow?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">Yes — Jianan Engineering holds ISO 9001:2015 (Quality Management), ISO 14001:2015 (Environmental Management), and ISO 45001 (Health &amp; Safety) certifications. On project sites, we follow IS/IEC codes, NBC 2016, WHO-GMP (for pharma), NFPA (for fire), and client-specific engineering standards. We apply TQM and Six Sigma principles across all projects.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">How do I get a project cost estimate?</span>
+              <span class="faq-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">Fill in the inquiry form above with your project details — scope, location, area, and sector. Our estimation team will revert with a preliminary ballpark cost within 48 hours and schedule a detailed discussion. For a formal quotation, we conduct a site visit and review client drawings / specifications before issuing a detailed bid.</div>
+            </div>
+          </div>
+
+        </div><!-- end faq list -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FINAL CTA STRIP
+  ══════════════════════════════════════════════════════ -->
+  <section class="cta-section py-24" aria-label="Final CTA">
+    <div class="container relative z-10 text-center">
+      <div class="cta-content max-w-2xl mx-auto">
+        <div class="section-label" style="justify-content:center;color:rgba(255,255,255,0.45);">Ready to Start?</div>
+        <h2 class="font-heading font-black text-white mb-6 mt-2" style="font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2;">
+          Your Project Deserves <span style="color:#1E88E5;">Expert Engineers.</span>
+        </h2>
+        <p class="text-white/60 font-body mb-8 leading-relaxed">
+          From a quick WhatsApp message to a formal project brief — however you'd like to start, Jianan Engineering is ready to listen, assess, and deliver.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="https://wa.me/917310544030?text=Hello%20Jianan%20Engineering,%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn-primary" style="padding:1rem 2.5rem;font-size:1rem;background:linear-gradient(135deg,#25D366,#1DA851);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp Us Now
+          </a>
+          <a href="tel:+917310544030" class="btn-secondary" style="padding:1rem 2.5rem;font-size:1rem;">
+            Call +91 73105 44030
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="container" style="padding-top:4rem;padding-bottom:2rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;margin-bottom:3rem;">
+        <div class="footer-col">
+          <div style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:1rem;">JI<span style="color:#1E88E5;">ANAN</span><div style="font-size:0.6rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;margin-top:-4px;font-family:'Inter',sans-serif;">Engineering Pvt. Ltd.</div></div>
+          <p style="font-size:0.875rem;line-height:1.75;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">511, Tower A, ATS Bouquet, Sector 132, Noida. Delivering EPC &amp; MEP excellence across 50+ countries since 2004.</p>
+          <div style="display:flex;gap:0.75rem;">
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="services.html#civil">Civil Works</a></li>
+            <li><a href="services.html#structural">Structural / PEB</a></li>
+            <li><a href="services.html#mep">MEP Services</a></li>
+            <li><a href="services.html#hvac">HVAC Systems</a></li>
+            <li><a href="services.html#electrical">Electrical Systems</a></li>
+            <li><a href="services.html#fire">Fire Fighting</a></li>
+            <li><a href="services.html#epc">Turnkey EPC</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span style="font-size:0.875rem;line-height:1.6;color:rgba(255,255,255,0.55);">511, Tower A, ATS Bouquet<br>Sector 132, Noida — 201304</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <a href="tel:+917310544030" style="font-size:0.875rem;color:rgba(255,255,255,0.55);display:block;">+91 73105 44030</a>
+                <a href="tel:+918650231231" style="font-size:0.875rem;color:rgba(255,255,255,0.55);display:block;">+91 86502 31231</a>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@jianan.in" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">info@jianan.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);">&copy; <span id="footer-year"></span> Jianan Engineering Pvt. Ltd. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Privacy Policy</a>
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/917310544030?text=Hello%20Jianan%20Engineering,%20I%20would%20like%20to%20discuss%20a%20project." class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/navbar.js"></script>
+
+  <script>
+
+    // Load Navbar
+fetch("components/navbar.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("navbar").innerHTML = data;
+  });
+
+// Load Footer
+fetch("components/footer.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    /* ══════════════════════════════════
+       Toast helper
+    ══════════════════════════════════ */
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = type === 'success'
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = icon + msg;
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    /* ══════════════════════════════════
+       GSAP Animations
+    ══════════════════════════════════ */
+    document.addEventListener('pageReady', initContact);
+    window.addEventListener('load', initContact);
+    let _done = false;
+
+    function initContact() {
+      if (_done) return; _done = true;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Banner
+      gsap.from('.banner-label',    { opacity:0, y:20, duration:0.7, ease:'power2.out', delay:0.35 });
+      gsap.from('.banner-heading',  { opacity:0, y:45, duration:0.85, ease:'power3.out', delay:0.5 });
+      gsap.from('.banner-sub',      { opacity:0, y:30, duration:0.7,  ease:'power2.out', delay:0.7 });
+      gsap.from('.banner-contacts > *', { opacity:0, y:20, duration:0.5, stagger:0.08, ease:'power2.out', delay:0.9 });
+
+      // Channel cards
+      gsap.from('.channel-card', {
+        opacity:0, y:40, scale:0.95, duration:0.55, stagger:0.1, ease:'back.out(1.4)',
+        scrollTrigger:{ trigger:'.channel-cards', start:'top 85%' }
+      });
+
+      // Contact info
+      gsap.from('.contact-info > *', {
+        opacity:0, x:-40, duration:0.65, stagger:0.1, ease:'power2.out',
+        scrollTrigger:{ trigger:'.contact-info', start:'top 82%' }
+      });
+
+      // Form
+      gsap.from('.contact-form-wrap', {
+        opacity:0, y:50, duration:0.8, ease:'power3.out',
+        scrollTrigger:{ trigger:'.contact-form-wrap', start:'top 82%' }
+      });
+
+      // Map
+      gsap.from('.office-strip', {
+        opacity:0, y:30, duration:0.65, ease:'power2.out',
+        scrollTrigger:{ trigger:'.office-strip', start:'top 85%' }
+      });
+      gsap.from('.map-wrap', {
+        opacity:0, scale:0.97, duration:0.75, ease:'power2.out',
+        scrollTrigger:{ trigger:'.map-wrap', start:'top 82%' }
+      });
+
+      // FAQ
+      gsap.from('.faq-item', {
+        opacity:0, y:25, duration:0.5, stagger:0.08, ease:'power2.out',
+        scrollTrigger:{ trigger:'.faq-list', start:'top 82%' }
+      });
+
+      // CTA
+      gsap.from('.cta-content > *', {
+        opacity:0, y:40, duration:0.65, stagger:0.12, ease:'power2.out',
+        scrollTrigger:{ trigger:'.cta-content', start:'top 82%' }
+      });
+
+      // Footer
+      gsap.from('#footer .footer-col', {
+        opacity:0, y:30, duration:0.55, stagger:0.1, ease:'power2.out',
+        scrollTrigger:{ trigger:'#footer', start:'top 85%' }
+      });
+    }
+
+    /* ══════════════════════════════════
+       FAQ Accordion
+    ══════════════════════════════════ */
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const isOpen  = trigger.getAttribute('aria-expanded') === 'true';
+        const body    = trigger.nextElementSibling;
+
+        // Close all
+        document.querySelectorAll('.faq-trigger').forEach(t => {
+          t.setAttribute('aria-expanded', 'false');
+          t.nextElementSibling.classList.remove('open');
+        });
+
+        // Toggle clicked
+        if (!isOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
+          body.classList.add('open');
+          gsap.from(body.querySelector('.faq-answer'), {
+            opacity: 0, y: 8, duration: 0.35, ease: 'power2.out'
+          });
+        }
+      });
+    });
+
+    /* ══════════════════════════════════
+       Character counter
+    ══════════════════════════════════ */
+    const messageField = document.getElementById('f-message');
+    const charCount    = document.getElementById('char-count');
+    const MAX_CHARS    = 1000;
+
+    messageField?.addEventListener('input', () => {
+      const len = messageField.value.length;
+      charCount.textContent = len;
+      const counter = charCount.parentElement;
+      counter.className = 'char-counter' + (len > MAX_CHARS * 0.9 ? (len >= MAX_CHARS ? ' over' : ' warn') : '');
+    });
+
+    /* ══════════════════════════════════
+       Form Validation & Submission
+    ══════════════════════════════════ */
+    const form       = document.getElementById('contact-form');
+    const submitBtn  = document.getElementById('submit-btn');
+    const btnText    = submitBtn.querySelector('.btn-submit-text');
+    const btnLoader  = submitBtn.querySelector('.btn-submit-loader');
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone) {
+      return /^[\+\d\s\-\(\)]{7,20}$/.test(phone.trim());
+    }
+
+    function setFieldError(field, hasError) {
+      field.classList.toggle('error', hasError);
+    }
+
+    function validateForm() {
+      let valid = true;
+
+      const name    = document.getElementById('f-name');
+      const company = document.getElementById('f-company');
+      const email   = document.getElementById('f-email');
+      const phone   = document.getElementById('f-phone');
+      const service = document.getElementById('f-service');
+      const message = document.getElementById('f-message');
+      const consent = document.getElementById('f-consent');
+
+      setFieldError(name,    !name.value.trim());
+      setFieldError(company, !company.value.trim());
+      setFieldError(email,   !validateEmail(email.value));
+      setFieldError(phone,   !validatePhone(phone.value));
+      setFieldError(service, !service.value);
+      setFieldError(message, message.value.trim().length < 20);
+
+      if (!name.value.trim() || !company.value.trim() || !validateEmail(email.value) ||
+          !validatePhone(phone.value) || !service.value || message.value.trim().length < 20) {
+        valid = false;
+      }
+
+      if (!consent.checked) {
+        showToast('Please accept the privacy policy to continue.', 'error');
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    // Live validation on blur
+    ['f-name','f-company','f-email','f-phone','f-service','f-message'].forEach(id => {
+      const el = document.getElementById(id);
+      el?.addEventListener('blur', () => {
+        if (id === 'f-email') setFieldError(el, !validateEmail(el.value));
+        else if (id === 'f-phone') setFieldError(el, !validatePhone(el.value));
+        else if (id === 'f-message') setFieldError(el, el.value.trim().length < 20);
+        else setFieldError(el, !el.value.trim() && !el.value);
+      });
+      el?.addEventListener('input', () => {
+        if (el.classList.contains('error')) el.classList.remove('error');
+      });
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!validateForm()) {
+        // Scroll to first error
+        const firstError = form.querySelector('.error');
+        firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Please fix the highlighted fields before submitting.', 'error');
+        return;
+      }
+
+      // Loading state
+      btnText.style.opacity   = '0';
+      btnLoader.style.display = 'flex';
+      submitBtn.disabled      = true;
+
+      // Simulate API (replace with real endpoint)
+      await new Promise(r => setTimeout(r, 2000));
+
+      // Success state
+      btnLoader.style.display = 'none';
+      btnText.style.opacity   = '1';
+      btnText.innerHTML       = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Inquiry Sent Successfully!`;
+      submitBtn.style.background = 'linear-gradient(135deg,#28B463,#1E8449)';
+      submitBtn.disabled = false;
+
+      showToast('Thank you! We will contact you within 24 hours.', 'success');
+      form.reset();
+      charCount.textContent = '0';
+
+      // Reset button after 5 seconds
+      setTimeout(() => {
+        btnText.innerHTML = `Send Project Inquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>`;
+        submitBtn.style.background = 'linear-gradient(135deg,#1E88E5,#1565C0)';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

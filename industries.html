@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Industries served by Jianan Engineering — Pharmaceutical, Manufacturing, Electronics, Automotive, Infrastructure, Renewable Energy, Commercial & more across India and globally.">
+  <meta property="og:title" content="Industries We Serve — Jianan Engineering Pvt. Ltd.">
+  <meta property="og:description" content="20+ years of sector-specific EPC & MEP engineering expertise across pharma, manufacturing, electronics, automotive, infrastructure, and renewable energy.">
+  <meta property="og:type" content="website">
+  <title>Industries We Serve — Jianan Engineering Pvt. Ltd.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   { DEFAULT: '#1E88E5', dark: '#1565C0', light: '#EFF6FF' },
+            secondary: { DEFAULT: '#28B463', dark: '#1E8449', light: '#ECFDF5' },
+            dark:   '#0F172A',
+            darker: '#060D1A',
+            light:  '#F8FAFC',
+            steel:  '#64748B',
+            border: 'rgba(15,23,42,0.08)',
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/custom.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── Page banner ── */
+  /* ── Page banner ── */
+.page-banner {
+  position: relative;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 1024px) {
+  .page-banner {
+    padding-top: 110px;
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-banner {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+}
+
+.page-banner-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.65) 55%, rgba(40,180,99,0.22) 100%),
+    url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1920&q=80') center/cover no-repeat;
+}
+
+.page-banner-diagonal {
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 100px;
+  background: #F8FAFC;
+  clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+    /* ── Hero industry tabs (sticky) ── */
+    .industry-tab-bar {
+      position: sticky;
+      top: 5rem;
+      z-index: 100;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15,23,42,0.07);
+      box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+    }
+    .tab-scroll {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-scroll::-webkit-scrollbar { display: none; }
+    .ind-tab {
+      flex-shrink: 0;
+      padding: 1.1rem 1.5rem;
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #64748B;
+      border: none;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .ind-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1E88E5, #28B463);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      border-radius: 3px 3px 0 0;
+    }
+    .ind-tab.active { color: #1E88E5; }
+    .ind-tab.active::after { transform: scaleX(1); }
+    .ind-tab:hover { color: #0F172A; }
+
+    /* ── Industry Hero Card (large alternating) ── */
+    .ind-section {
+      padding: 6rem 0;
+      border-bottom: 1px solid rgba(15,23,42,0.06);
+      scroll-margin-top: 9rem;
+    }
+    .ind-section:last-child { border-bottom: none; }
+    .ind-section:nth-child(even) { background: #F1F5F9; }
+
+    .ind-layout {
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .ind-layout { grid-template-columns: 1fr 1fr; }
+      .ind-layout.reverse > *:first-child { order: 2; }
+      .ind-layout.reverse > *:last-child  { order: 1; }
+    }
+
+    /* Image panel */
+    .ind-img-wrap {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(15,23,42,0.14);
+    }
+    .ind-img-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+    }
+    .ind-img-wrap:hover img { transform: scale(1.04); }
+
+    /* Industry number overlay */
+    .ind-num {
+      position: absolute;
+      top: 1.5rem; left: 1.75rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(255,255,255,0.1);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Floating sector badge */
+    .ind-sector-badge {
+      position: absolute;
+      bottom: 1.75rem; right: 1.75rem;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .ind-sector-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Content panel */
+    .ind-content {}
+
+    /* Key capabilities list */
+    .cap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+    }
+    .cap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.55;
+    }
+    .cap-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Project reference card */
+    .ind-ref-card {
+      background: linear-gradient(135deg, #EFF6FF, #ECFDF5);
+      border: 1px solid rgba(30,136,229,0.12);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .ind-ref-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E88E5, #28B463);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Compliance tags */
+    .comp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #fff;
+      border: 1px solid rgba(30,136,229,0.15);
+      color: #1E88E5;
+      font-size: 0.72rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Overview grid cards (intro section) ── */
+    .overview-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      height: 220px;
+    }
+    .overview-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .overview-card:hover img { transform: scale(1.08); }
+    .overview-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.15) 55%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem 1.5rem;
+      transition: background 0.35s;
+    }
+    .overview-card:hover .overview-card-overlay {
+      background: linear-gradient(to top, rgba(30,136,229,0.88) 0%, rgba(15,23,42,0.2) 55%, transparent 100%);
+    }
+    .overview-num {
+      position: absolute;
+      top: 0.85rem; right: 1rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+    }
+
+    /* ── Why we stand out cards ── */
+    .why-ind-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2rem 1.75rem;
+      border: 1px solid rgba(15,23,42,0.07);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-ind-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1E88E5, #28B463);
+      transform: scaleX(0);
+      transition: transform 0.35s;
+    }
+    .why-ind-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(30,136,229,0.1); }
+    .why-ind-card:hover::before { transform: scaleX(1); }
+
+    /* ── Clients by sector ── */
+    .sector-client-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 100px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #334155;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .sector-client-pill:hover {
+      border-color: #1E88E5;
+      color: #1E88E5;
+      background: #EFF6FF;
+    }
+  </style>
+</head>
+
+<body class="bg-light text-dark overflow-x-hidden">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="page-loader" role="status" aria-label="Loading">
+    <div class="loader-logo">JI<span>ANAN</span></div>
+    <div class="loader-bar-track"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════════════════ -->
+    <div id="navbar"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       PAGE BANNER
+  ══════════════════════════════════════════════════════ -->
+  <section class="page-banner" aria-label="Industries banner">
+    <div class="page-banner-bg"></div>
+    <div class="container relative z-10">
+      <div class="flex items-center gap-2 mb-5" style="font-size:0.8rem;color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;">
+        <a href="index.html" style="color:rgba(255,255,255,0.55);text-decoration:none;" onmouseover="this.style.color='#1E88E5'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Home</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <span style="color:#fff;">Industries</span>
+      </div>
+      <div class="section-label banner-label" style="color:rgba(255,255,255,0.6);">Sectors We Serve</div>
+      <h1 class="banner-heading font-heading font-black text-white mt-2" style="font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.15;max-width:700px;">
+        Engineering Solutions Across <span style="color:#28B463;">Every Industry</span>
+      </h1>
+      <p class="banner-sub text-white/65 font-body mt-4 max-w-2xl leading-relaxed">
+        From pharma-grade clean rooms to heavy industrial plants, fiber cable factories to mobile manufacturing hubs — Jianan Engineering delivers precision-built facilities tailored to the exact demands of each sector.
+      </p>
+      <!-- Sector pill scroll -->
+      <div class="flex flex-wrap gap-3 mt-8 banner-pills">
+        <a href="#pharmaceutical"  class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">💊 Pharmaceutical</a>
+        <a href="#manufacturing"   class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">🏭 Manufacturing</a>
+        <a href="#electronics"     class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">📱 Electronics</a>
+        <a href="#automotive"      class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">🚗 Automotive</a>
+        <a href="#infrastructure"  class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">🏗 Infrastructure</a>
+        <a href="#renewable"       class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">⚡ Renewable Energy</a>
+        <a href="#commercial"      class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">🏢 Commercial</a>
+        <a href="#telecom"         class="tag-pill" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85);border-color:rgba(255,255,255,0.18);">📡 Telecom</a>
+      </div>
+    </div>
+    <div class="page-banner-diagonal" aria-hidden="true"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       STICKY TAB BAR
+  ══════════════════════════════════════════════════════ -->
+  <div class="industry-tab-bar" aria-label="Industry navigation">
+    <div class="container" style="padding-top:0;padding-bottom:0;">
+      <div class="tab-scroll">
+        <button class="ind-tab active" data-target="pharmaceutical">Pharmaceutical</button>
+        <button class="ind-tab" data-target="manufacturing">Manufacturing</button>
+        <button class="ind-tab" data-target="electronics">Electronics</button>
+        <button class="ind-tab" data-target="automotive">Automotive</button>
+        <button class="ind-tab" data-target="infrastructure">Infrastructure</button>
+        <button class="ind-tab" data-target="renewable">Renewable Energy</button>
+        <button class="ind-tab" data-target="commercial">Commercial</button>
+        <button class="ind-tab" data-target="telecom">Telecom</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       INDUSTRY OVERVIEW GRID
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-20 bg-light" aria-label="Industries overview">
+    <div class="container">
+      <div class="text-center mb-14">
+        <div class="section-label" style="justify-content:center;">Our Expertise</div>
+        <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.8rem,3vw,2.5rem);">
+          10+ Industries. One <span style="color:#1E88E5;">Trusted Partner.</span>
+        </h2>
+        <p class="text-steel font-body max-w-2xl mx-auto leading-relaxed">
+          Jianan Engineering brings sector-specific engineering knowledge, compliance expertise, and execution capability to every industry we serve — with a portfolio spanning fertilizer plants, mobile phone factories, fiber cable production, infrastructure, and beyond.
+        </p>
+      </div>
+
+      <!-- Overview grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 overview-grid">
+        <a href="#pharmaceutical" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80" alt="Pharmaceutical" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 01</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Pharmaceutical</h3>
+            </div>
+          </div>
+          <div class="overview-num">01</div>
+        </a>
+        <a href="#manufacturing" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=600&q=80" alt="Manufacturing" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 02</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Manufacturing</h3>
+            </div>
+          </div>
+          <div class="overview-num">02</div>
+        </a>
+        <a href="#electronics" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Electronics" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 03</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Electronics</h3>
+            </div>
+          </div>
+          <div class="overview-num">03</div>
+        </a>
+        <a href="#automotive" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Automotive" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 04</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Automotive</h3>
+            </div>
+          </div>
+          <div class="overview-num">04</div>
+        </a>
+        <a href="#infrastructure" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=80" alt="Infrastructure" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 05</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Infrastructure</h3>
+            </div>
+          </div>
+          <div class="overview-num">05</div>
+        </a>
+        <a href="#renewable" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600&q=80" alt="Renewable Energy" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 06</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Renewable Energy</h3>
+            </div>
+          </div>
+          <div class="overview-num">06</div>
+        </a>
+        <a href="#commercial" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Commercial" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 07</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Commercial</h3>
+            </div>
+          </div>
+          <div class="overview-num">07</div>
+        </a>
+        <a href="#telecom" class="overview-card">
+          <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=600&q=80" alt="Telecom" loading="lazy">
+          <div class="overview-card-overlay">
+            <div>
+              <p style="color:rgba(255,255,255,0.65);font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;margin-bottom:0.2rem;">Sector 08</p>
+              <h3 style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">Telecom &amp; Data</h3>
+            </div>
+          </div>
+          <div class="overview-num">08</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       01 — PHARMACEUTICAL
+  ══════════════════════════════════════════════════════ -->
+  <section id="pharmaceutical" class="ind-section" aria-label="Pharmaceutical Industry">
+    <div class="container">
+      <div class="ind-layout">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=900&q=80" alt="Pharmaceutical plant engineering" loading="lazy">
+          <div class="ind-num">01</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Pharma GMP</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">WHO · EU · US FDA</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 01</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Pharmaceutical &amp; <span style="color:#1E88E5;">Life Sciences</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            Pharmaceutical manufacturing demands the highest level of engineering precision. At Jianan Engineering, we have deep expertise in delivering pharma facilities that comply with WHO-GMP, EU-GMP, US FDA 21 CFR, and Schedule M standards — making us a trusted partner for drug manufacturers across India and Southeast Asia.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Our pharma construction teams are trained in cGMP principles and understand that every construction decision — from the slope of a drain to the material of a duct — directly impacts product quality and regulatory approval.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>WHO-GMP &amp; EU-GMP compliant clean room construction (ISO Class 5–8)</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>cGMP civil works — epoxy flooring, coving, partition wall systems</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Clean room HVAC — AHU, HEPA filtration, pressure cascade control</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pure water, WFI &amp; process piping (SS 316L, electropolished)</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Environmental monitoring system (EMS/EDS) integration</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Validation support — IQ, OQ, PQ documentation packages</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">WHO-GMP</span>
+            <span class="comp-tag">EU-GMP</span>
+            <span class="comp-tag">US FDA 21 CFR</span>
+            <span class="comp-tag">Schedule M</span>
+            <span class="comp-tag">ISO 14644</span>
+          </div>
+
+          <!-- Real project reference -->
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Multiple Pharma Plant Projects — Pan India</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">50+ pharmaceutical grade clean room projects completed across India. Full MEP, HVAC, and civil works with GMP compliance and validation support.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss a Pharma Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       02 — MANUFACTURING
+  ══════════════════════════════════════════════════════ -->
+  <section id="manufacturing" class="ind-section" aria-label="Manufacturing Industry">
+    <div class="container">
+      <div class="ind-layout reverse">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=900&q=80" alt="Industrial manufacturing plant" loading="lazy">
+          <div class="ind-num">02</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-5h6v5"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Industrial Plants</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Fertilizer · Fiber · Machinery</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 02</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Industrial <span style="color:#1E88E5;">Manufacturing</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            Industrial manufacturing is where Jianan Engineering has built its deepest roots. Our portfolio of completed industrial plants spans fertilizer production in Odisha, fiber and cable manufacturing in Pune, and heavy machinery units near Noida — each demanding a unique blend of civil, structural, and MEP engineering.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            We work closely with process engineers and equipment vendors to ensure that every building system — from floor load-bearing capacity to compressed air networks — is precisely designed for the production process it serves.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Greenfield &amp; brownfield industrial plant EPC</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pre-engineered buildings (PEB) — design, supply &amp; erect</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>EOT crane gantries, monorails &amp; material handling structures</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Industrial HVAC, compressed air &amp; process utility systems</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>High-power electrical distribution — HT/LT up to 40MVA</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Industrial hardener, epoxy &amp; acid-resistant flooring systems</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">IS Codes</span>
+            <span class="comp-tag">IEC Standards</span>
+            <span class="comp-tag">Factory Act</span>
+            <span class="comp-tag">Fire NOC</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Fertilizer Plant — Odisha &amp; Fiber Cable Plant — Pune</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">Turnkey EPC delivery of large-scale industrial manufacturing facilities — 1,20,000 sq.ft. to 95,000 sq.ft. with full civil, structural PEB, and MEP scope.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss a Manufacturing Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       03 — ELECTRONICS
+  ══════════════════════════════════════════════════════ -->
+  <section id="electronics" class="ind-section" aria-label="Electronics Industry">
+    <div class="container">
+      <div class="ind-layout">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="Electronics manufacturing facility" loading="lazy">
+          <div class="ind-num">03</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Electronics &amp; EMS</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Mobile · PCB · Semiconductor</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 03</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Electronics &amp; <span style="color:#1E88E5;">EMS Manufacturing</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            India's booming electronics manufacturing sector — driven by PLI schemes and the Make in India initiative — demands facilities that are precision-built. Jianan Engineering has hands-on experience delivering mobile phone manufacturing plants in Uttar Pradesh and electronics assembly facilities near Noida.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Electronics manufacturing requires ESD-safe environments, controlled temperature and humidity, and ultra-clean electrical systems. We understand these requirements at a construction level — not just a design level.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>ESD-safe flooring — epoxy, raised access floor, conductive tiles</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Controlled environment HVAC — temp 20–24°C, RH 45–55%</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Clean-zone assembly hall construction &amp; MEP</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Precision electrical systems with clean power distribution</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Anti-static earthing &amp; bonding systems throughout</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Gas suppression fire systems for sensitive equipment areas</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">PLI Scheme</span>
+            <span class="comp-tag">ESD Safe</span>
+            <span class="comp-tag">Make in India</span>
+            <span class="comp-tag">IEC Standards</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Mobile Phone Manufacturing Plant — Uttar Pradesh</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">80,000 sq.ft. electronics manufacturing facility with ESD flooring, controlled environment HVAC, precision electrical systems, and clean-zone MEP works.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss an Electronics Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       04 — AUTOMOTIVE
+  ══════════════════════════════════════════════════════ -->
+  <section id="automotive" class="ind-section" aria-label="Automotive Industry">
+    <div class="container">
+      <div class="ind-layout reverse">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Automotive manufacturing plant" loading="lazy">
+          <div class="ind-num">04</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="17" r="1"/><circle cx="20" cy="17" r="1"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Automotive Plants</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Assembly · Paint Shop · Body Shop</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 04</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Automotive &amp; <span style="color:#1E88E5;">Vehicle Manufacturing</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            Automotive manufacturing facilities are among the most complex industrial builds — combining massive structural steel spans, precision paint booth environments, high-current electrical infrastructure, and compressed air networks all under one roof.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Jianan Engineering's automotive projects span assembly plants, paint shops, body weld shops, and component manufacturing facilities. Our experience with vehicle OEMs and Tier-1 suppliers means we understand the exact infrastructure requirements of automotive production lines.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Large-span PEB &amp; structural steel assembly hall construction</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Paint shop HVAC — temperature &amp; humidity critical zones</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Conveyor pit civil works &amp; below-grade structures</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Compressed air, nitrogen &amp; industrial gas distribution</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>High-power electrical for welding stations &amp; robots</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Hazardous area classification &amp; Ex-rated electrical systems</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">IATF 16949</span>
+            <span class="comp-tag">ATEX / Ex Rated</span>
+            <span class="comp-tag">VOC Controls</span>
+            <span class="comp-tag">IS 5572</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Automotive Assembly &amp; Paint Shop Facilities — Pan India</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">Multiple automotive plant EPC projects delivered for leading OEMs and Tier-1 suppliers across Maharashtra, Gujarat, and Haryana.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss an Automotive Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       05 — INFRASTRUCTURE
+  ══════════════════════════════════════════════════════ -->
+  <section id="infrastructure" class="ind-section" aria-label="Infrastructure">
+    <div class="container">
+      <div class="ind-layout">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=900&q=80" alt="Infrastructure civil works" loading="lazy">
+          <div class="ind-num">05</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Infrastructure</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Roads · Buildings · Utilities</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 05</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Civil <span style="color:#1E88E5;">Infrastructure</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            Infrastructure development is at the heart of Jianan Engineering's founding story. From road construction in Sri Lanka to large civil works in Saudi Arabia and Egypt — we have built infrastructure across challenging terrains and regulatory environments in over 50 countries.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Aligned with India's National Infrastructure Pipeline and Prime Minister's vision of a 'New India', Jianan is an active contributor to the country's fast-growing infrastructure development with proven execution capabilities across diverse project types.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Road construction, highway widening &amp; flexible/rigid pavement</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Large-scale civil structures — RCC, precast &amp; composite</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Storm water management, drainage &amp; sewerage networks</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Site development, earthworks &amp; slope stabilisation</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Water supply, treatment plants &amp; pumping stations</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Residential housing construction — end-to-end delivery</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">IS 456</span>
+            <span class="comp-tag">IRC Standards</span>
+            <span class="comp-tag">MoRT&amp;H Specs</span>
+            <span class="comp-tag">Saudi SBC</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Infrastructure Projects — Saudi Arabia, Sri Lanka, Egypt, Qatar</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">Large-scale civil and road infrastructure projects across 12+ countries including Saudi Arabia, Sri Lanka, Egypt, Qatar, and Mauritius.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss an Infrastructure Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       06 — RENEWABLE ENERGY
+  ══════════════════════════════════════════════════════ -->
+  <section id="renewable" class="ind-section" aria-label="Renewable Energy">
+    <div class="container">
+      <div class="ind-layout reverse">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&q=80" alt="Renewable energy facility" loading="lazy">
+          <div class="ind-num">06</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Renewable Energy</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Solar · Wind · Green Hydrogen</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 06</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Renewable <span style="color:#28B463;">Energy</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            As India drives towards its 500 GW renewable energy target by 2030, Jianan Engineering supports this transition by delivering the civil, structural, and electrical infrastructure that renewable energy plants require — from solar module warehouses to wind energy O&amp;M facilities and EV charging infrastructure.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Our sustainability commitment — backed by ISO 14001:2015 environmental certification — ensures that we build renewable energy facilities with minimum environmental footprint and maximum operational efficiency.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Solar plant civil &amp; electrical balance-of-plant (BoP) works</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Solar module warehouses &amp; O&amp;M facility construction</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>HV/MV substation civil &amp; structural works</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>EV charging infrastructure — civil, electrical &amp; MEP</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Battery energy storage system (BESS) facility construction</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Green building construction — GRIHA / LEED aligned</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">ISO 14001</span>
+            <span class="comp-tag">MNRE Guidelines</span>
+            <span class="comp-tag">GRIHA</span>
+            <span class="comp-tag">Net Zero</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Growing Sector — Accepting New Project Inquiries</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">Jianan is actively expanding its renewable energy construction portfolio. Contact us to discuss solar BoP, substation civils, or green facility construction.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss a Renewable Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       07 — COMMERCIAL
+  ══════════════════════════════════════════════════════ -->
+  <section id="commercial" class="ind-section" aria-label="Commercial Buildings">
+    <div class="container">
+      <div class="ind-layout">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80" alt="Commercial building MEP" loading="lazy">
+          <div class="ind-num">07</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Commercial Buildings</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Office · Retail · Hospitality</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 07</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Commercial <span style="color:#1E88E5;">Buildings &amp; Fit-Outs</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            Commercial buildings demand MEP systems that are not just functional but energy-efficient, intelligent, and occupant-friendly. Jianan Engineering brings its industrial-grade MEP precision to the commercial building sector — delivering Grade-A office towers, retail complexes, hotels, and institutional buildings.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Our commercial portfolio includes a Grade-A commercial complex MEP fit-out in Sector 132, Noida — close to our registered office — where we delivered central HVAC with BMS, complete electrical, fire safety, plumbing, and full ELV systems within a demanding schedule.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Central HVAC — VRF, chiller plant &amp; BMS integration</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>LT electrical distribution — MDB, SMDB, DB panels</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Fire detection, sprinkler &amp; voice evacuation systems</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>ELV — structured cabling, CCTV, access control, PA</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Plumbing, sanitation &amp; STP/ETP systems</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Interior finishing — false ceilings, flooring, partition works</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">NBC 2016</span>
+            <span class="comp-tag">BEE Star Rating</span>
+            <span class="comp-tag">IGBC Green</span>
+            <span class="comp-tag">Fire NOC</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Grade-A Commercial Complex MEP — Sector 132, Noida</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">2,50,000 sq.ft. Grade-A commercial building — full MEP including central HVAC, BMS, LT electrical, fire, ELV, and plumbing systems.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss a Commercial Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       08 — TELECOM & DATA
+  ══════════════════════════════════════════════════════ -->
+  <section id="telecom" class="ind-section" aria-label="Telecom and Data Centers">
+    <div class="container">
+      <div class="ind-layout reverse">
+        <div class="ind-img-wrap ind-img">
+          <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=900&q=80" alt="Data center and telecom" loading="lazy">
+          <div class="ind-num">08</div>
+          <div class="ind-sector-badge">
+            <div class="ind-sector-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6" y2="6"/><line x1="6" y1="18" x2="6" y2="18"/></svg>
+            </div>
+            <div>
+              <div style="color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;">Telecom &amp; Data</div>
+              <div style="color:rgba(255,255,255,0.6);font-size:0.7rem;font-family:'Inter',sans-serif;">Fiber · Data Centers · Towers</div>
+            </div>
+          </div>
+        </div>
+        <div class="ind-content">
+          <div class="section-label">Sector 08</div>
+          <h2 class="font-heading font-bold text-dark mb-4" style="font-size:clamp(1.7rem,2.5vw,2.3rem);line-height:1.2;">
+            Telecom &amp; <span style="color:#1E88E5;">Data Infrastructure</span>
+          </h2>
+          <p class="text-steel font-body leading-relaxed mb-3">
+            The digital economy runs on physical infrastructure — and Jianan Engineering builds it. From fiber optic cable production plants (Pune) to data center MEP projects in Jakarta, our telecom and data sector experience spans manufacturing, colocation, and edge computing facilities.
+          </p>
+          <p class="text-steel font-body leading-relaxed mb-4">
+            Data centers and telecom facilities require the highest levels of MEP reliability — N+1 power redundancy, precision cooling, and comprehensive monitoring. We deliver systems that meet Tier II and Tier III uptime standards as defined by the Uptime Institute.
+          </p>
+
+          <div class="cap-list">
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Fiber &amp; cable production plant civil &amp; MEP (reference: Pune)</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Data center MEP — power, cooling, containment (reference: Jakarta)</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>UPS, battery banks &amp; generator backup systems</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Precision cooling — CRAC units, in-row, rear-door coolers</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>FM200 / Novec gas suppression for server rooms</div>
+            <div class="cap-item"><span class="cap-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>DCIM, EPMS &amp; environmental monitoring systems</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="comp-tag">Tier II / III</span>
+            <span class="comp-tag">TIA-942</span>
+            <span class="comp-tag">Uptime Institute</span>
+            <span class="comp-tag">N+1 Redundancy</span>
+          </div>
+
+          <div class="ind-ref-card">
+            <div class="ind-ref-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.875rem;color:#0F172A;margin-bottom:0.2rem;">Reference: Fiber Cable Plant (Pune) &amp; Data Center MEP (Jakarta)</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:#64748B;line-height:1.55;">95,000 sq.ft. fiber production plant with precision HVAC + data center MEP delivery in Jakarta, Indonesia including precision cooling and N+1 power systems.</div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn-primary mt-6 inline-flex" style="font-size:0.875rem;">Discuss a Data / Telecom Project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       WHY JIANAN — SECTOR EXPERTISE DIFFERENTIATORS
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-24 bg-dark" aria-label="Why Jianan for your sector">
+    <div class="container">
+      <div class="text-center mb-16">
+        <div class="section-label" style="justify-content:center;">Our Edge</div>
+        <h2 class="font-heading font-bold text-white mb-4" style="font-size:clamp(1.8rem,3vw,2.5rem);">
+          Why Jianan Engineering for <span style="color:#1E88E5;">Your Industry</span>
+        </h2>
+        <p class="text-white/55 font-body max-w-2xl mx-auto">We don't just build facilities — we build them with the deep sector knowledge that prevents costly mistakes during construction, commissioning, and regulatory approvals.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 why-grid">
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Compliance-First Approach</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">We build compliance into the construction process — not as an afterthought. Our teams are trained in GMP, IS codes, NBC, NFPA, and international standards applicable to each sector.</p>
+        </div>
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Industry-Trained Site Teams</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">Our site engineers and foremen are trained in sector-specific construction practices — from pharma cleanroom behaviour to automotive hazardous area rules — so instructions don't get lost on site.</p>
+        </div>
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Fast-Track Execution</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">In-house multi-discipline teams mean zero waiting between trades. Civil, structural, MEP, electrical — all coordinated by one project manager with one schedule and one goal: your production start date.</p>
+        </div>
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Global &amp; Local Experience</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">With projects in 50+ countries and deep local roots in India, we bring international best practices and local regulatory knowledge together — critical for clients expanding manufacturing across Asia.</p>
+        </div>
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Total Quality Management</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">We apply TQM and Six Sigma principles across all projects. ITP adherence, NCR tracking, and third-party inspection integration ensure every deliverable meets specification — first time.</p>
+        </div>
+
+        <div class="why-ind-card">
+          <div style="width:60px;height:60px;background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#28B463" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2" style="font-size:1rem;">Zero LTI Safety Record</h3>
+          <p class="text-steel text-sm font-body leading-relaxed">Three consecutive years of zero Lost Time Incidents. Our HSE system includes pre-task analysis, daily toolbox talks, and rigorous PPE &amp; permit-to-work compliance on every site.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CLIENTS BY SECTOR MARQUEE
+  ══════════════════════════════════════════════════════ -->
+  <section class="py-16" style="background:#F1F5F9;overflow:hidden;" aria-label="Clients">
+    <div class="container mb-10 text-center">
+      <div class="section-label" style="justify-content:center;">Trusted By</div>
+      <h2 class="font-heading font-bold text-dark" style="font-size:clamp(1.4rem,2.5vw,1.9rem);">
+        Clients Across Every Sector
+      </h2>
+    </div>
+    <!-- Sector client pills -->
+    <div class="container">
+      <div class="flex flex-wrap gap-3 justify-center clients-pills">
+        <span class="sector-client-pill"><span>💊</span> Pharmaceutical Manufacturers</span>
+        <span class="sector-client-pill"><span>🏭</span> Industrial Plant Owners</span>
+        <span class="sector-client-pill"><span>📱</span> Electronics OEMs</span>
+        <span class="sector-client-pill"><span>🚗</span> Automotive OEMs &amp; Tier-1</span>
+        <span class="sector-client-pill"><span>🏗</span> Infrastructure Developers</span>
+        <span class="sector-client-pill"><span>⚡</span> Renewable Energy Companies</span>
+        <span class="sector-client-pill"><span>🏢</span> Real Estate Developers</span>
+        <span class="sector-client-pill"><span>📡</span> Telecom &amp; Data Center Operators</span>
+        <span class="sector-client-pill"><span>🌏</span> International EPC Contractors</span>
+        <span class="sector-client-pill"><span>🏛</span> Government &amp; PSU Bodies</span>
+        <span class="sector-client-pill"><span>🧪</span> R&amp;D &amp; Laboratory Facilities</span>
+        <span class="sector-client-pill"><span>🏨</span> Hospitality &amp; Hotels</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════════════════ -->
+  <section class="cta-section py-24" aria-label="CTA">
+    <div class="container relative z-10 text-center">
+      <div class="cta-content max-w-2xl mx-auto">
+        <div class="section-label" style="justify-content:center;color:rgba(255,255,255,0.45);">Your Sector, Our Expertise</div>
+        <h2 class="font-heading font-black text-white mb-6 mt-2" style="font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2;">
+          Don't See Your Industry? <span style="color:#1E88E5;">Let's Talk.</span>
+        </h2>
+        <p class="text-white/60 font-body mb-8 leading-relaxed">
+          With experience across 50+ countries and 8 major sectors, our engineering teams can adapt to virtually any industrial or commercial requirement. Tell us what you're building.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="contact.html" class="btn-primary" style="padding:1rem 2.5rem;font-size:1rem;">Start a Conversation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="projects.html" class="btn-secondary" style="padding:1rem 2.5rem;font-size:1rem;">View Our Projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="container" style="padding-top:4rem;padding-bottom:2rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;margin-bottom:3rem;">
+        <div class="footer-col">
+          <div style="font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:1rem;">JI<span style="color:#1E88E5;">ANAN</span><div style="font-size:0.6rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;margin-top:-4px;font-family:'Inter',sans-serif;">Engineering Pvt. Ltd.</div></div>
+          <p style="font-size:0.875rem;line-height:1.75;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;">511, Tower A, ATS Bouquet, Sector 132, Noida. Delivering EPC &amp; MEP excellence across 50+ countries.</p>
+          <div style="display:flex;gap:0.75rem;">
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="industries.html">Industries</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industries</h4>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><a href="#pharmaceutical">Pharmaceutical</a></li>
+            <li><a href="#manufacturing">Manufacturing</a></li>
+            <li><a href="#electronics">Electronics</a></li>
+            <li><a href="#automotive">Automotive</a></li>
+            <li><a href="#infrastructure">Infrastructure</a></li>
+            <li><a href="#renewable">Renewable Energy</a></li>
+            <li><a href="#commercial">Commercial</a></li>
+            <li><a href="#telecom">Telecom &amp; Data</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span style="font-size:0.875rem;line-height:1.6;color:rgba(255,255,255,0.55);">511, Tower A, ATS Bouquet<br>Sector 132, Noida — 201304</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.92 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.84 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div style="display:flex;flex-direction:column;gap:0.2rem;">
+                <a href="tel:+917310544030" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">+91 73105 44030</a>
+                <a href="tel:+918650231231" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">+91 86502 31231</a>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="2" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:info@jianan.in" style="font-size:0.875rem;color:rgba(255,255,255,0.55);">info@jianan.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);">&copy; <span id="footer-year"></span> Jianan Engineering Pvt. Ltd. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Privacy Policy</a>
+          <a href="#" style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/917310544030" class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/navbar.js"></script>
+
+  <script>
+
+    // Load Navbar
+fetch("components/navbar.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("navbar").innerHTML = data;
+  });
+
+// Load Footer
+fetch("components/footer.html")
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    document.addEventListener('pageReady', initIndustries);
+    window.addEventListener('load', initIndustries);
+    let _done = false;
+
+    function initIndustries() {
+      if (_done) return; _done = true;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // ── Banner animations ──
+      gsap.from('.banner-label',   { opacity:0, y:20, duration:0.7, ease:'power2.out', delay:0.35 });
+      gsap.from('.banner-heading', { opacity:0, y:45, duration:0.85, ease:'power3.out', delay:0.5 });
+      gsap.from('.banner-sub',     { opacity:0, y:30, duration:0.7,  ease:'power2.out', delay:0.7 });
+      gsap.from('.banner-pills .tag-pill', { opacity:0, y:20, duration:0.5, stagger:0.07, ease:'power2.out', delay:0.85 });
+
+      // ── Overview grid ──
+      gsap.from('.overview-card', {
+        opacity:0, y:50, scale:0.94, duration:0.6, stagger:0.08, ease:'back.out(1.4)',
+        scrollTrigger: { trigger:'.overview-grid', start:'top 82%' }
+      });
+
+      // ── Industry section — alternating image / content ──
+      gsap.utils.toArray('.ind-section').forEach(section => {
+        const img     = section.querySelector('.ind-img');
+        const content = section.querySelector('.ind-content');
+        const isReverse = section.querySelector('.ind-layout.reverse');
+
+        if (img) {
+          gsap.from(img, {
+            opacity:0,
+            x: isReverse ? 70 : -70,
+            duration:1,
+            ease:'power3.out',
+            scrollTrigger: { trigger:img, start:'top 82%' }
+          });
+        }
+        if (content) {
+          gsap.from(content.children, {
+            opacity:0, y:35, duration:0.65, stagger:0.09, ease:'power2.out',
+            scrollTrigger: { trigger:content, start:'top 84%' }
+          });
+        }
+      });
+
+      // ── Why cards ──
+      gsap.from('.why-grid .why-ind-card', {
+        opacity:0, y:50, duration:0.6, stagger:0.1, ease:'back.out(1.5)',
+        scrollTrigger: { trigger:'.why-grid', start:'top 82%' }
+      });
+
+      // ── Client pills ──
+      gsap.from('.clients-pills .sector-client-pill', {
+        opacity:0, scale:0.9, duration:0.4, stagger:0.05, ease:'power2.out',
+        scrollTrigger: { trigger:'.clients-pills', start:'top 85%' }
+      });
+
+      // ── CTA ──
+      gsap.from('.cta-content > *', {
+        opacity:0, y:40, duration:0.65, stagger:0.12, ease:'power2.out',
+        scrollTrigger: { trigger:'.cta-content', start:'top 82%' }
+      });
+
+      // ── Footer ──
+      gsap.from('#footer .footer-col', {
+        opacity:0, y:30, duration:0.55, stagger:0.1, ease:'power2.out',
+        scrollTrigger: { trigger:'#footer', start:'top 85%' }
+      });
+
+      // ── Sticky tab scroll-spy ──
+      const sections = ['pharmaceutical','manufacturing','electronics','automotive','infrastructure','renewable','commercial','telecom'];
+      const tabs = document.querySelectorAll('.ind-tab[data-target]');
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.target === id));
+            // Scroll active tab into view in the tab bar
+            const activeTab = document.querySelector(`.ind-tab[data-target="${id}"]`);
+            if (activeTab) {
+              activeTab.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
+            }
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+
+      // Tab click → smooth scroll
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = document.getElementById(tab.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior:'smooth', block:'start' });
+          }
+        });
+      });
+
+      // ── Hover glow on overview cards ──
+      document.querySelectorAll('.overview-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          gsap.to(card, { scale:1.03, duration:0.35, ease:'power2.out' });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, { scale:1, duration:0.35, ease:'power2.out' });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
